@@ -244,3 +244,120 @@ potionMpBtn.addEventListener('click', () => {
         pushToLog("У вас закончились зелья маны!", "damage");
     }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    // Элементы страниц
+    const landingPage = document.getElementById("landing-page");
+    const gamePage = document.getElementById("game-page");
+
+    // Кнопки навигации и запуска
+    const navMainBtn = document.getElementById("nav-main-btn");
+    const navAboutBtn = document.getElementById("nav-about-btn");
+    const navPlayBtn = document.getElementById("nav-play-btn");
+    const heroStartBtn = document.getElementById("hero-start-btn");
+
+    // Функция переключения на игру
+    function openGame() {
+        landingPage.classList.add("hidden");
+        gamePage.classList.remove("hidden");
+        
+        // Корректируем активные ссылки в хэдере
+        navMainBtn.classList.remove("active");
+        navPlayBtn.classList.add("active");
+    }
+
+    // Функция возврата на главный экран
+    function openMain() {
+        gamePage.classList.add("hidden");
+        landingPage.classList.remove("hidden");
+        
+        navPlayBtn.classList.remove("active");
+        navMainBtn.classList.add("active");
+    }
+
+    // Вешаем события клика на DOM-элементы
+    if (heroStartBtn) heroStartBtn.addEventListener("click", openGame);
+    if (navPlayBtn) navPlayBtn.addEventListener("click", openGame);
+    if (navMainBtn) navMainBtn.addEventListener("click", openMain);
+
+    // Скролл к блоку "Об авторе" при клике на навигацию
+    if (navAboutBtn) {
+        navAboutBtn.addEventListener("click", () => {
+            openMain(); // Возвращаемся на главную, если были в игре
+            const infoCards = document.querySelectorAll(".info-card");
+            if (infoCards[1]) {
+                infoCards[1].scrollIntoView({ behavior: "smooth" });
+            }
+        });
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    // Элементы страниц и окон
+    const landingPage = document.getElementById("landing-page");
+    const gamePage = document.getElementById("game-page");
+    const guideModal = document.getElementById("guide-modal");
+
+    // Кнопки
+    const navMainBtn = document.getElementById("nav-main-btn");
+    const navGuideBtn = document.getElementById("nav-guide-btn");
+    const navAboutBtn = document.getElementById("nav-about-btn");
+    const navPlayBtn = document.getElementById("nav-play-btn");
+    const heroStartBtn = document.getElementById("hero-start-btn");
+    const closeGuideBtn = document.getElementById("close-guide-btn");
+
+    // Функция: Открыть игру
+    function openGame() {
+        landingPage.classList.add("hidden");
+        gamePage.classList.remove("hidden");
+        
+        navMainBtn.classList.remove("active");
+        navAboutBtn.classList.remove("active");
+        navPlayBtn.classList.add("active");
+    }
+
+    // Функция: Вернуться на Главную
+    function openMain() {
+        gamePage.classList.add("hidden");
+        landingPage.classList.remove("hidden");
+        
+        navPlayBtn.classList.remove("active");
+        navMainBtn.classList.add("active");
+    }
+
+    // Обработчики переключения страниц
+    if (heroStartBtn) heroStartBtn.addEventListener("click", openGame);
+    if (navPlayBtn) navPlayBtn.addEventListener("click", openGame);
+    if (navMainBtn) navMainBtn.addEventListener("click", openMain);
+
+    // Модальное окно: Инструкция
+    if (navGuideBtn) {
+        navGuideBtn.addEventListener("click", () => {
+            guideModal.classList.remove("hidden");
+        });
+    }
+    if (closeGuideBtn) {
+        closeGuideBtn.addEventListener("click", () => {
+            guideModal.classList.add("hidden");
+        });
+    }
+    if (guideModal) {
+        guideModal.addEventListener("click", (e) => {
+            if (e.target === guideModal) guideModal.classList.add("hidden");
+        });
+    }
+
+    // Скролл к блоку "Об авторе"
+    if (navAboutBtn) {
+        navAboutBtn.addEventListener("click", () => {
+            openMain();
+            navMainBtn.classList.remove("active");
+            navAboutBtn.classList.add("active");
+            
+            const authorBlock = document.getElementById("author-block");
+            if (authorBlock) {
+                authorBlock.scrollIntoView({ behavior: "smooth" });
+            }
+        });
+    }
+});

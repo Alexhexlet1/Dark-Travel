@@ -1,28 +1,175 @@
 /* ==========================================================================
-   СТИЛЬ №1: ДРЕВНИЙ КОЖАНЫЙ ГРИМУАР (WITCHCRAFT & ALCHEMY)
+   1. НАСТРОЙКА ЖИВОГО НЕЙРОСЕТЕВОГО ФОНА ПОДЗЕМЕЛЬЯ (ОБНОВЛЕННЫЙ)
    ========================================================================== */
-
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    /* Благородный книжный шрифт с засечками для атмосферы летописи */
+    font-family: 'Georgia', 'Times New Roman', serif;
+    letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   1. ЖЕСТКОЕ ИДЕАЛЬНОЕ ПОЗИЦИОНИРОВАНИЕ НАСТОЯЩЕЙ КАРТИНКИ ФОНА
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
     font-family: 'Georgia', 'Times New Roman', serif;
     letter-spacing: 0.3px;
 }
 
 body {
-    background-color: #0b0908; /* Абсолютная темнота старой башни */
-    /* Мягкое янтарное свечение по центру, имитирующее свет догорающей свечи */
-    background-image: radial-gradient(circle, #211811 0%, #080605 100%);
-    color: #d9ceb8; /* Цвет старой бумаги */
+    background-color: #0b0908;
+    color: #d9ceb8;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    padding-top: 20px;
+}
+
+/* Контейнер для фона с затемнением */
+.site-bg-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Уводим под игру */
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Накладываем темную вуаль поверх картинки */
+.site-bg-layer::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(8, 6, 5, 0.75));
+}
+
+/* Сама картинка: теперь мы можем управлять её масштабом и сдвигом на 100% */
+.site-bg-layer img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto; /* Пропорции 16:9 сохраняются идеально */
+    
+    /* ЭТОТ РЫЧАГ ТЕПЕРЬ СРАБОТАЕТ ЖЕЛЕЗНО! 
+       Он принудительно поднимает картинку вверх на 100 пикселей, 
+       чтобы нижние надписи вылезли на экран. Если нужно поднять еще выше — поставь -130px или -150px */
+    transform: translateY(-100px); 
+}
+
+
+
+/* ==========================================================================
+   2. ГЛАВНЫЙ ИНТЕРФЕЙС САЙТА (ШАПКА, ЛЕНДИНГ, НАВИГАЦИЯ, ПОДВАЛ)
+   ========================================================================== */
+.site-header {
+    width: 100%;
+    max-width: 1150px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #4a3625;
+    background: rgba(18, 11, 8, 0.85);
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.logo-area { display: flex; flex-direction: column; gap: 4px; }
+.site-logo { font-size: 22px; color: #e6caa3; font-variant: small-caps; text-shadow: 1px 1px 3px #000; }
+.site-genre { font-size: 11px; color: #8c6b4f; font-style: italic; font-family: sans-serif; letter-spacing: 0.5px; }
+
+.site-nav { display: flex; gap: 15px; }
+.nav-link {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #a39081;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Georgia', serif;
+    transition: all 0.2s ease;
+}
+.nav-link:hover, .nav-link.active {
+    color: #f2dec4;
+    border-color: #4a3525;
+    background: #1c1310;
+}
+.nav-link.highlight {
+    background: #211612;
+    border-color: #8c694f;
+    color: #e6caa3;
+}
+.nav-link.highlight:hover {
+    background: #33211a;
+    box-shadow: 0 0 10px rgba(140, 105, 79, 0.3);
+}
+
+.main-landing {
+    width: 100%;
+    max-width: 1150px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    flex-grow: 1;
+    margin-bottom: 40px;
+    z-index: 2;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 60px 20px;
+    background: #120b08;
+    border: 1px solid #3d2b1d;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+}
+.hero-title { font-size: 48px; color: #e6caa3; letter-spacing: 3px; font-variant: small-caps; margin-bottom: 15px; text-shadow: 2px 2px 4px #000; }
+.hero-subtitle { font-size: 16px; color: #8c6b4f; font-style: italic; margin-bottom: 35px; }
+
+.main-play-btn {
+    background-color: #211612;
+    color: #e6caa3;
+    border: 1px solid #8c694f;
+    padding: 15px 40px;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: 'Georgia', serif;
+    font-variant: small-caps;
+    transition: all 0.2s ease;
+}
+.main-play-btn:hover {
+    background-color: #33211a;
+    color: #f2dec4;
+    box-shadow: 0 0 15px rgba(140, 105, 79, 0.4);
+}
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.info-card { background: #170f0c; border: 1px solid #4a3625; padding: 25px; box-shadow: inset 0 0 15px rgba(0,0,0,0.3); }
+.info-card h3 { color: #e6caa3; margin-bottom: 15px; font-variant: small-caps; border-bottom: 1px solid #3d2b1d; padding-bottom: 5px; }
+.info-card p { font-size: 14px; line-height: 1.6; color: #cbd1d6; margin-bottom: 10px; }
+
+/* ==========================================================================
+   3. ИГРОВОЙ ИНТЕРФЕЙС И ОКОЛОИГРОВЫЕ ОКНА (ГРИМУАР)
+   ========================================================================== */
+.game-view-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    flex-grow: 1;
+    width: 100%;
+    margin-bottom: 40px;
+    z-index: 2;
 }
 
-/* Главная книга-гримуар */
 .game-container {
     display: grid;
     grid-template-columns: 250px 1fr 290px;
@@ -33,221 +180,63 @@ body {
         "log story actions";
     width: 1150px;
     background: #1b1310; /* Темная тисненая кожа */
-    
-    /* Изящная винтажная двойная рамка */
     border: 1px solid #4a3625;
     outline: 4px solid #140d0a;
-    box-shadow: 
-        0 0 50px rgba(0, 0, 0, 0.95), 
-        inset 0 0 60px rgba(11, 7, 5, 0.9);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.95), inset 0 0 60px rgba(11, 7, 5, 0.9);
 }
 
-/* Настройки панелей (страниц книги) */
-.hud-panel { 
-    grid-area: hud; 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    padding: 0 30px; 
-    border-bottom: 2px solid #3d2b1d; 
-    background: #120b08; /* Глубокий коньячный оттенок */
-    box-shadow: inset 0 -5px 15px rgba(0,0,0,0.5);
-}
+.hud-panel { grid-area: hud; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; border-bottom: 2px solid #3d2b1d; background: #120b08; box-shadow: inset 0 -5px 15px rgba(0,0,0,0.5); }
+.inventory-panel { grid-area: inventory; padding: 20px 15px; border-right: 2px solid #3d2b1d; background: #170f0c; display: flex; flex-direction: column; gap: 12px; box-shadow: inset -5px 0 15px rgba(0,0,0,0.3); }
+.screen-panel { grid-area: screen; border-bottom: 2px solid #3d2b1d; position: relative; background: #050403; display: flex; justify-content: center; }
+.log-panel { grid-area: log; padding: 15px; border-right: 2px solid #3d2b1d; background: #120b08; display: flex; flex-direction: column; }
+.story-panel { grid-area: story; padding: 25px; border-right: 2px solid #3d2b1d; background: #241a15; overflow-y: auto; box-shadow: inset 0 0 20px rgba(0,0,0,0.4); }
+.actions-panel { grid-area: actions; padding: 15px; display: flex; flex-direction: column; gap: 10px; justify-content: center; background: #150e0b; }
 
-.inventory-panel { 
-    grid-area: inventory; 
-    padding: 20px 15px; 
-    border-right: 2px solid #3d2b1d; 
-    background: #170f0c; 
-    display: flex; 
-    flex-direction: column; 
-    gap: 12px; 
-    box-shadow: inset -5px 0 15px rgba(0,0,0,0.3);
-}
-
-.screen-panel { 
-    grid-area: screen; 
-    border-bottom: 2px solid #3d2b1d; 
-    position: relative; 
-    background: #050403; 
-    display: flex; 
-    justify-content: center; 
-}
-
-.log-panel { 
-    grid-area: log; 
-    padding: 15px; 
-    border-right: 2px solid #3d2b1d; 
-    background: #120b08; 
-    display: flex; 
-    flex-direction: column; 
-}
-
-/* Окно истории: страница пожелтевшего пергамента */
-.story-panel { 
-    grid-area: story; 
-    padding: 25px; 
-    border-right: 2px solid #3d2b1d; 
-    background: #241a15; /* Подпаленный пергамент */
-    overflow-y: auto;
-    box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
-}
-
-.actions-panel { 
-    grid-area: actions; 
-    padding: 15px; 
-    display: flex; 
-    flex-direction: column; 
-    gap: 10px; 
-    justify-content: center; 
-    background: #150e0b;
-}
-
-/* Стилизация верхнего инфо-бара (HUD) */
-.player-name { 
-    color: #e6caa3; 
-    font-size: 19px; 
-    font-variant: small-caps; /* Делает строчные буквы уменьшенными заглавными */
-    text-shadow: 1px 1px 3px #000;
-}
-.player-level { 
-    color: #b59269; 
-    font-size: 13px; 
-    font-style: italic;
-}
+.player-name { color: #e6caa3; font-size: 19px; font-variant: small-caps; text-shadow: 1px 1px 3px #000; }
+.player-level { color: #b59269; font-size: 13px; font-style: italic; }
 .bars-container { display: flex; gap: 30px; }
-.player-currency { 
-    font-size: 18px; 
-    color: #d4af37; /* Цвет червонного золота */
-    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-}
+.player-currency { font-size: 18px; color: #d4af37; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
 
-/* Алхимические индикаторы эссенций */
+/* Алхимические пробирки HP и MP */
 .stat-group { display: flex; align-items: center; gap: 10px; }
-.stat-label { 
-    font-size: 13px; 
-    font-weight: bold; 
-    color: #a67c52; 
-    font-family: sans-serif;
-}
-.bar-container { 
-    width: 170px; 
-    height: 14px; 
-    border: 1px solid #543d2b; 
-    background-color: #0d0806; 
-    padding: 1px;
-    border-radius: 3px; /* Легкое скругление для эффекта пробирки */
-}
-.bar-fill { 
-    height: 100%; 
-    width: 0; 
-    border-radius: 2px;
-    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
-}
-/* Матовые эссенции жизни и маны */
+.stat-label { font-size: 13px; font-weight: bold; color: #a67c52; font-family: sans-serif; }
+.bar-container { width: 170px; height: 14px; border: 1px solid #543d2b; background-color: #0d0806; padding: 1px; border-radius: 3px; }
+.bar-fill { height: 100%; width: 0; border-radius: 2px; transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
 .hp-fill { background: linear-gradient(to right, #801414, #b32424); box-shadow: 0 0 8px rgba(179, 36, 36, 0.4); }
 .mp-fill { background: linear-gradient(to right, #1d4473, #2b61a3); box-shadow: 0 0 8px rgba(43, 97, 163, 0.4); }
 
-/* Окна инвентаря и ячеек */
-.panel-title { 
-    font-size: 13px; 
-    text-transform: uppercase; 
-    color: #8c6b4f; 
-    border-bottom: 1px solid #3d2b1d; 
-    padding-bottom: 4px; 
-    font-style: italic;
-}
+.panel-title { font-size: 13px; text-transform: uppercase; color: #8c6b4f; border-bottom: 1px solid #3d2b1d; padding-bottom: 4px; font-style: italic; }
 .equipment-slots, .bag-slots { display: flex; flex-direction: column; gap: 8px; }
-.slot, .item-btn { 
-    background: #1c1310; 
-    color: #c4b3a5; 
-    border: 1px solid #423023; 
-    padding: 9px; 
-    font-size: 13px; 
-    border-radius: 2px;
-    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
-}
-.empty { 
-    background: #0d0806; 
-    color: #4a3b32; 
-    border-style: dotted; 
-    box-shadow: none; 
-}
-.item-btn { 
-    cursor: pointer; 
-    transition: all 0.2s ease; 
-}
-.item-btn:hover { 
-    background: #2b1d18; 
-    color: #e6caa3; 
-    border-color: #8c6b4f; 
-}
+.slot, .item-btn { background: #1c1310; color: #c4b3a5; border: 1px solid #423023; padding: 9px; font-size: 13px; border-radius: 2px; box-shadow: inset 0 0 5px rgba(0,0,0,0.5); }
+.empty { background: #0d0806; color: #4a3b32; border-style: dotted; box-shadow: none; }
+.item-btn { cursor: pointer; transition: all 0.2s ease; }
+.item-btn:hover { background: #2b1d18; color: #e6caa3; border-color: #8c694f; }
 
-/* Окно локации */
-#location-img { 
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; 
-    /* Накладывает на любой арт эффект сепии, старины и приглушает свет */
-    filter: sepia(50%) contrast(105%) brightness(65%); 
-}
+#location-img { width: 100%; height: 100%; object-fit: cover; filter: sepia(50%) contrast(105%) brightness(65%); }
 .effects-list { position: absolute; top: 15px; left: 15px; display: flex; gap: 8px; z-index: 10; }
-.effect-badge { 
-    padding: 3px 8px; 
-    border: 1px solid #423023; 
-    font-size: 11px; 
-    font-style: italic;
-    border-radius: 3px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
-}
+.effect-badge { padding: 3px 8px; border: 1px solid #423023; font-size: 11px; font-style: italic; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
 .buff { background: #1c331c; color: #a3c7a3; border-color: #2e542e; }
 .debuff { background: #3d1919; color: #caa3a3; border-color: #5e2828; }
 
-/* Текст квеста */
-#story-text { 
-    font-size: 16.5px; 
-    line-height: 1.6; 
-    color: #cbd1d6; 
-    text-shadow: 1px 1px 2px #000; 
-}
-
-/* Журнал хроник (Лог боя) */
+#story-text { font-size: 16.5px; line-height: 1.6; color: #cbd1d6; text-shadow: 1px 1px 2px #000; }
 .log-title { font-size: 12px; color: #6e5541; text-transform: uppercase; margin-bottom: 6px; font-style: italic; }
-.log-content { 
-    flex-grow: 1; 
-    overflow-y: auto; 
-    background: #0a0605; 
-    border: 1px solid #291a12; 
-    padding: 10px; 
-    font-family: 'Courier New', monospace; 
-    font-size: 12px; 
-    display: flex; 
-    flex-direction: column; 
-    gap: 5px; 
-}
+.log-content { flex-grow: 1; overflow-y: auto; background: #0a0605; border: 1px solid #291a12; padding: 10px; font-family: 'Courier New', monospace; font-size: 12px; display: flex; flex-direction: column; gap: 5px; }
 .log-row { color: #8c8177; }
 .log-row.system { color: #829bb8; }
 .log-row.damage { color: #b85c5c; }
 
-/* Кнопки действий: как тисненые старинные печати */
-.btn { 
-    background-color: #211612; 
-    color: #a39081; 
-    border: 1px solid #4a3525; 
-    padding: 11px; 
-    cursor: pointer; 
-    font-size: 14px; 
-    border-radius: 3px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
-    transition: all 0.2s ease; 
-}
-.btn:hover { 
-    background-color: #33211a; 
-    color: #f2dec4; 
-    border-color: #8c694f; 
-    box-shadow: 0 0 10px rgba(140, 105, 79, 0.2);
-}
-.btn:active { 
-    background-color: #1a100d;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
-}
+.btn { background-color: #211612; color: #a39081; border: 1px solid #4a3525; padding: 11px; cursor: pointer; font-size: 14px; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05); transition: all 0.2s ease; }
+.btn:hover { background-color: #33211a; color: #f2dec4; border-color: #8c694f; box-shadow: 0 0 10px rgba(140, 105, 79, 0.2); }
+.btn:active { background-color: #1a100d; box-shadow: inset 0 2px 4px rgba(0,0,0,0.6); }
+
+/* Подвал и Окна */
+.site-footer { width: 100%; background: #050403; border-top: 1px solid #211612; padding: 20px; text-align: center; margin-top: auto; }
+.site-footer p { font-size: 12px; color: #543d2b; font-style: italic; }
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(5, 4, 3, 0.96); z-index: 110; display: flex; justify-content: center; align-items: center; }
+.modal-content { background: #241a15; border: 1px solid #4a3625; outline: 3px solid #140d0a; padding: 35px; width: 450px; box-shadow: 0 0 30px rgba(0,0,0,0.8); text-align: center; }
+.modal-content h2 { color: #e6caa3; font-variant: small-caps; margin-bottom: 20px; border-bottom: 1px solid #3d2b1d; padding-bottom: 5px; }
+.modal-text-content { margin-top: 15px; color: #cbd1d6; font-size: 14px; line-height: 1.5; text-align: left; }
+.modal-content .btn { margin-top: 20px; width: 100%; }
+
+.hidden { display: none !important; }
