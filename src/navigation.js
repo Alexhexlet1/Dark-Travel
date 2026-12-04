@@ -11,14 +11,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const heroStartBtn = document.getElementById("hero-start-btn")
     const closeGuideBtn = document.getElementById("close-guide-btn")
     const closeAboutBtn = document.getElementById("close-about-btn")
+    
+    const diffButtons = document.querySelectorAll(".diff-btn")
+    const diffIndicator = document.getElementById("difficulty-indicator")
+
+    diffButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            diffButtons.forEach(b => b.classList.remove("active"))
+            btn.classList.add("active")
+            currentDifficulty = btn.dataset.diff
+        })
+    })
 
     const openGame = () => {
-        const diffSelect = document.getElementById("difficulty-select")
-        currentDifficulty = diffSelect ? diffSelect.value : "normal"
-
         if (currentDifficulty === "easy") {
             alert("Ха! Слабакам здесь не место! В Darkest Corridor легкие приключения недоступны. Настоящие герои выбирают хардкор. Возвращайся, когда перестанешь бояться шорохов в темноте!")
-            if (diffSelect) diffSelect.value = "normal"
             return
         }
 
@@ -28,7 +35,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (navAboutBtn) navAboutBtn.classList.remove("active")
         navPlayBtn.classList.add("active")
         
-        pushToLog(`Вы начали приключение на сложности: ${currentDifficulty === "nikita" ? "Я — Никита" : "Нормальная"}.`, "system")
+        if (currentDifficulty === "normal") diffIndicator.textContent = "Сложность: Нормальная"
+        if (currentDifficulty === "nikita") diffIndicator.textContent = "Сложность: Я — Никита"
+        
+        pushToLog(`Вы начали приключение. Выбранный режим: ${diffIndicator.textContent}`, "system")
     }
 
     const openMain = () => {

@@ -8,12 +8,10 @@
 </head>
 <body>
 
-    <!-- Жестко управляемый слой фона подземелья (Арт Full HD 16:9) -->
     <div class="site-bg-layer">
         <img src="bg-dungeon.jpg" alt="Dungeon Background">
     </div>
 
-    <!-- ОБЩИЙ ХЭДЕР САЙТА -->
     <header class="site-header">
         <div class="logo-area">
             <div class="site-logo">📜 Darkest Corridor</div>
@@ -31,76 +29,52 @@
     <div id="guide-modal" class="modal-overlay hidden">
         <div class="modal-content wide-modal">
             <h2>Книга Заклинаний и Механики</h2>
-            
             <div class="modal-text-content">
                 <h3>Основная механика коридора</h3>
-                <p>Продвигайтесь вперед, выбирая действия на нижней панели. Следите за индикаторами HP (Здоровье) и MP (Мана). Если HP упадет до нуля — игра окончена. Кликая по зельям в сумке, вы можете восстанавливать ресурсы прямо во время путешествия.</p>
+                <p>Продвигайтесь вперед, выбирая действия на нижней панели. Следите за индикаторами HP и MP. Если HP упадет до нуля — игра окончена.</p>
                 
-                <h3 class="spellbook-title">📜 КНИГА ЗАКЛИНАНИЙ</h3>
+                <h3 class="spellbook-title">📜 ТЕМНЫЙ РОК-ГРИМУАР И КЛАССИКА</h3>
                 <div class="spellbook-container">
                     
-                    <!-- Школа Разрушения -->
                     <div class="spell-school">
-                        <h4>🔥 Магия Разрушения</h4>
+                        <h4>🔥 Школа Тяжелого Рока (Гармония Разрушения)</h4>
                         <ul>
-                            <li><strong>Вспышка (5 MP)</strong> — Вешает статус «Ослепление» на врага.</li>
-                            <li><strong>Искры (10 MP)</strong> — Быстрая атака, добавляет запись в боевой лог.</li>
-                            <li><strong>Огненная стрела (20 MP)</strong> — Поджигает цель, вешает дебафф "Горение".</li>
-                            <li><strong>Стена огня (35 MP)</strong> — Блокирует коридор, запрещая отступление.</li>
-                            <li><strong>Дыхание дракона (50 MP)</strong> — Окрашивает экран локации в багровый цвет и наносит массовый урон.</li>
-                            <li><strong>Адское пламя (80 MP)</strong> — Полностью уничтожает скрытые ловушки в комнате.</li>
+                            <li><strong>Symphony of Destruction (40 MP)</strong> — Разрушает стены подземелья чистой звуковой волной Megadeth.</li>
+                            <li><strong>Shout at the Devil (25 MP)</strong> — Повышает ярость персонажа, пугая монстров Mötley Crüe.</li>
+                            <li><strong>I Was Made for Lovin' You (15 MP)</strong> — Гипнотизирует противника искрами глэм-грима KISS.</li>
+                            <li><strong>Crazy Train (30 MP)</strong> — Позволяет безумно мчаться вперед, игнорируя ловушки Оззи.</li>
+                            <li><strong>You Give Love a Bad Name (20 MP)</strong> — Выстреливает огненной стрелой Bon Jovi прямо в сердце врага.</li>
+                            <li><strong>Bark at the Moon (35 MP)</strong> — Призывает яростного волка Оззи Осборна на один ход.</li>
+                            <li><strong>Bad Medicine (30 MP)</strong> — Отравляет цель едким токсичным зельем от Bon Jovi.</li>
+                            <li><strong>Detroit Rock City (45 MP)</strong> — Вызывает землетрясение KISS, обрушивая потолок на врагов.</li>
+                            <li><strong>Peace Sells (50 MP)</strong> — Megadeth заставляет монстров сомневаться и пропускать ходы.</li>
+                            <li><strong>Dr. Feelgood (20 MP)</strong> — Безумное лечение Mötley Crüe, восстанавливающее 40 ОЗ случайной ценой.</li>
+                            <li><strong>Holy Wars (60 MP)</strong> — Финальный шквал молний Megadeth, выжигающий комнату.</li>
+                            <li><strong>Heaven's on Fire (35 MP)</strong> — Поджигает весь коридор ревущим пламенем KISS.</li>
+                            <li><strong>Kickstart My Heart (25 MP)</strong> — Адреналиновый взрыв Mötley Crüe, дающий бафф скорости.</li>
+                            <li><strong>Mr. Crowley (40 MP)</strong> — Оззи призывает темное проклятие, снижающее броню цели.</li>
+                            <li><strong>Runaway (15 MP)</strong> — Быстрый побег Bon Jovi в предыдущую комнату без штрафов.</li>
                         </ul>
                     </div>
 
-                    <!-- Школа Некромантии -->
                     <div class="spell-school">
-                        <h4>💀 Некромантия</h4>
+                        <h4>✨ Классическая Магия Древних</h4>
                         <ul>
+                            <li><strong>Вспышка (5 MP)</strong> — Вешает кратковременный статус «Ослепление» на врага.</li>
+                            <li><strong>Искры (10 MP)</strong> — Быстрая магическая атака, добавляет запись в лог.</li>
+                            <li><strong>Огненная стрела (20 MP)</strong> — Поджигает цель, вешает дебафф "Горение".</li>
+                            <li><strong>Стена огня (35 MP)</strong> — Блокирует коридор, запрещая монстрам отступать.</li>
+                            <li><strong>Дыхание дракона (50 MP)</strong> — Окрашивает экран локации в багровый цвет.</li>
+                            <li><strong>Адское пламя (80 MP)</strong> — Полностью уничтожает скрытые ловушки в комнате.</li>
                             <li><strong>Взгляд смерти (15 MP)</strong> — Вешает дебафф "Слабость", снижая броню.</li>
-                            <li><strong>Жатва душ (25 MP)</strong> — Наносит урон и восстанавливает полоску HP на 20%.</li>
+                            <li><strong>Жатва душ (25 MP)</strong> — Наносит урон врагу и восстанавливает полоску HP на 20%.</li>
                             <li><strong>Узы крови (30 MP)</strong> — Связывает здоровье игрока и монстра на 3 хода.</li>
                             <li><strong>Темный саван (40 MP)</strong> — Скрывает уровень здоровья игрока во тьме подземелья.</li>
-                            <li><strong>Призыв скелета (55 MP)</strong> — Создает динамический DOM-узел союзника на панели экипировки.</li>
+                            <li><strong>Призыв скелета (55 MP)</strong> — Создает динамический DOM-узел союзника.</li>
                             <li><strong>Проклятие бездны (75 MP)</strong> — Полностью блокирует регенерацию маны противника.</li>
-                        </ul>
-                    </div>
-
-                    <!-- Школа Иллюзий -->
-                    <div class="spell-school">
-                        <h4>👁️ Магия Иллюзий</h4>
-                        <ul>
-                            <li><strong>Шепот теней (8 MP)</strong> — Позволяет пройти мимо монстра без боя.</li>
-                            <li><strong>Зеркальный двойник (18 MP)</strong> — Призывает иллюзию, принимающую следующий удар на себя.</li>
-                            <li><strong>Искажение (22 MP)</strong> — Враг промахивается с вероятностью 50%, лог выводит "Мимо!".</li>
-                            <li><strong>Пелена тумана (30 MP)</strong> — Скрывает инвентарь игрока, временно повышая скрытность.</li>
-                            <li><strong>Гипноз (45 MP)</strong> — Заставляет монстра атаковать самого себя в течение одного хода.</li>
-                            <li><strong>Мираж оазиса (60 MP)</strong> — Иллюзия безопасной комнаты, восстанавливающая ложные ОЗ.</li>
-                        </ul>
-                    </div>
-
-                    <!-- Школа Алхимии -->
-                    <div class="spell-school">
-                        <h4>🧪 Алхимия и Изменение</h4>
-                        <ul>
-                            <li><strong>Ржавчина (12 MP)</strong> — Снижает защиту врага насовсем, разъедая доспехи.</li>
-                            <li><strong>Окаменение (20 MP)</strong> — Превращает цель в камень на 2 хода, блокируя кнопки её действий.</li>
-                            <li><strong>Кислотный всплеск (28 MP)</strong> — Вешает зеленый дебафф "Отравление" с периодическим уроном.</li>
-                            <li><strong>Трансмутация (40 MP)</strong> — Превращает случайный предмет из сумки в золото.</li>
-                            <li><strong>Стальная кожа (50 MP)</strong> — Накладывает бафф "Стойкость" и заполняет щит.</li>
-                            <li><strong>Золотое прикосновение (90 MP)</strong> — Мгновенно удваивает текущее золото Алекса.</li>
-                        </ul>
-                    </div>
-
-                    <!-- Школа Света -->
-                    <div class="spell-school">
-                        <h4>✨ Сакральная Магия</h4>
-                        <ul>
-                            <li><strong>Искра света (10 MP)</strong> — Отгоняет мелких тварей в темных коридорах.</li>
                             <li><strong>Малое исцеление (15 MP)</strong> — Двигает полоску hp-bar вправо на +25 единиц.</li>
                             <li><strong>Очищение (25 MP)</strong> — Удаляет все негативные дебаффы из панели эффектов DOM.</li>
-                            <li><strong>Щит веры (35 MP)</strong> — Полностью блокирует урон от следующей ловушки в склепе.</li>
-                            <li><strong>Длань света (50 MP)</strong> — Наносит огромный урон нежити и восстанавливает 15% HP.</li>
-                            <li><strong>Бессмертие (95 MP)</strong> — Спасает от гибели при 0 HP, восстанавливая здоровье на 100%.</li>
+                            <li><strong>Стальная кожа (50 MP)</strong> — Накладывает бафф "Стойкость" и заполняет щит.</li>
                         </ul>
                     </div>
 
@@ -109,65 +83,50 @@
             <button id="close-guide-btn" class="btn">Закрыть Книгу</button>
         </div>
     </div>
-
     <!-- МОДАЛЬНОЕ ОКНО "О ПРОЕКТЕ" -->
     <div id="about-modal" class="modal-overlay hidden">
         <div class="modal-content">
             <h2>О проекте</h2>
             <div class="modal-text-content">
-                <p><strong>Летописец (Разработчик):</strong> Алекс</p>
-                <p><strong>Обитель (Колледж):</strong> Студент Хекслет колледжа</p>
+                <p><strong>Летописец:</strong> Алекс</p>
+                <p><strong>Обитель:</strong> Студент Хекслет колледжа</p>
                 <p><strong>Дисциплина:</strong> Разработка веб-приложений</p>
-                
                 <hr style="border: 0; border-top: 1px solid #3d2b1d; margin: 15px 0;">
-                
-                <p><strong>Суть работы:</strong> Это интерактивная текстовая игра, написанная на чистом JavaScript без использования сторонних фреймворков. Логика игры построена на обработке кликов пользователя, динамической смене текстов комнат, управлении инвентарем и визуальном изменении шкал здоровья и маны персонажа.</p>
+                <p><strong>Суть работы:</strong> Это интерактивная текстовая игра, написанная на чистом JavaScript без использования сторонних фреймворков.</p>
             </div>
             <button id="close-about-btn" class="btn" style="margin-top: 20px; width: 100%;">Вернуться к истокам</button>
         </div>
     </div>
-        <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ПРОВЕРКИ НИКИТЫ -->
-    <div id="quiz-modal" class="modal-overlay hidden">
-        <div class="modal-content" style="width: 500px;">
-            <h2 id="quiz-title">Проверка знаний DOM</h2>
-            <div class="modal-text-content">
-                <p id="quiz-question" style="font-size: 16px; margin-bottom: 20px; color: #e6caa3; font-style: italic;"></p>
-                <div id="quiz-answers" style="display: flex; flex-direction: column; gap: 10px;">
-                    <!-- Кнопки ответов создадим через JS -->
-                </div>
-            </div>
-        </div>
-    </div>
 
-        <!-- СТРАНИЦА 1: ГЛАВНЫЙ ЭКРАН (ЛЕНДИНГ) -->
+    <!-- СТРАНИЦА 1: ГЛАВНЫЙ ЭКРАН (ЛЕНДИНГ) -->
     <main id="landing-page" class="main-landing">
         <section class="hero-section">
             <h1 class="hero-title">DARKEST CORRIDOR</h1>
             <p class="hero-subtitle">Учебный проект: Текстовая браузерная RPG на чистом DOM API</p>
             
-            <div class="hero-actions">
-                <div class="hero-actions" style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
-                    <select id="difficulty-select" class="btn" style="font-family: 'Georgia', serif; font-size: 16px; padding: 10px 20px; background: #1c1310; color: #e6caa3; border-color: #4a3525;">
-                        <option value="easy">Легкий</option>
-                        <option value="normal" selected>Нормальный</option>
-                        <option value="nikita">Я — Никита</option>
-                     </select>
-                    <button id="hero-start-btn" class="main-play-btn">Начать приключение</button>
+            <div class="difficulty-wrapper" style="margin-bottom: 25px;">
+                <p style="font-size: 14px; color: #8c6b4f; font-style: italic; margin-bottom: 10px; text-align: center;">Выберите уровень сложности:</p>
+                <div class="diff-buttons-group" style="display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn diff-btn" data-diff="easy">Легкий</button>
+                    <button class="btn diff-btn active" data-diff="normal">Нормальный</button>
+                    <button class="btn diff-btn" data-diff="nikita">Я — Никита</button>
                 </div>
+            </div>
 
+            <div class="hero-actions">
+                <button id="hero-start-btn" class="main-play-btn">Начать приключение</button>
             </div>
         </section>
 
         <section class="info-grid">
             <div class="info-card">
                 <h3>О проекте</h3>
-                <p>Игра представляет собой коридорное приключение, где каждый шаг может стать последним. Проект создан для демонстрации навыков динамического управления DOM-деревом, обработки событий и рендеринга игрового состояния без сторонних библиотек.</p>
+                <p>Игра представляет собой коридорное приключение, где каждый шаг может стать последним.</p>
             </div>
             <div class="info-card" id="author-block">
                 <h3>Об авторе</h3>
                 <p><strong>Разработчик:</strong> Алекс</p>
                 <p><strong>Учебное заведение:</strong> Студент Хекслет колледжа</p>
-                <p>В рамках этой работы реализована гибкая архитектура модулей, кастомный инвентарь, интерактивный лог событий и механика алхимических эссенций.</p>
             </div>
         </section>
     </main>
@@ -176,11 +135,11 @@
     <div id="game-page" class="game-view-wrapper hidden">
         <div class="game-container">
             
-            <!-- ВЕРХНЯЯ ПАНЕЛЬ СТАТУСОВ (HUD) -->
             <header class="hud-panel">
                 <div class="player-profile">
                     <span class="player-name">Рыцарь Смерти</span>
                     <span class="player-level">Ур. <span id="lvl-val">1</span></span>
+                    <div id="difficulty-indicator" style="font-size: 11px; color: #b59269; font-style: italic; margin-top: 2px;"></div>
                 </div>
                 
                 <div class="bars-container">
@@ -204,7 +163,6 @@
                 </div>
             </header>
 
-            <!-- БОКОВАЯ ПАНЕЛЬ ИНВЕНТАРЯ -->
             <aside class="inventory-panel">
                 <h3 class="panel-title">Экипировка</h3>
                 <div class="equipment-slots">
@@ -221,7 +179,6 @@
                 </div>
             </aside>
 
-            <!-- ЭКРАН ЛОКАЦИИ -->
             <main class="screen-panel">
                 <div id="active-effects" class="effects-list">
                     <span class="effect-badge buff">🔥 Ярость</span>
@@ -229,7 +186,6 @@
                 <img id="location-img" src="room1.jpg" alt="Локация подземелья">
             </main>
 
-            <!-- ЖУРНАЛ СОБЫТИЙ (ЛОГ) -->
             <section class="log-panel">
                 <h4 class="log-title">Журнал событий:</h4>
                 <div id="log-container" class="log-content">
@@ -237,32 +193,40 @@
                 </div>
             </section>
 
-            <!-- ОКНО ИСТОРИИ -->
             <section class="story-panel">
-                <div id="story-text">Вы стоите перед тяжелой дубовой дверью. Из щелей тянет сыростью и едва уловимым запахом серы. Слышен далекий скрежет. Что предпримете?</div>
+                <div id="story-text">Вы стоите перед тяжелой дубовой дверью. Что предпримете?</div>
             </section>
 
-            <!-- ПАНЕЛЬ КНОПОК ДЕЙСТВИЙ -->
             <nav id="action-buttons" class="actions-panel">
-                <!-- Кнопки генерируются динамически через JS -->
+                <!-- Кнопки генерируются через JS -->
             </nav>
 
         </div>
     </div>
 
-    <!-- ОБЩИЙ ФУТЕР САЙТА -->
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ПРОВЕРКИ НИКИТЫ -->
+    <div id="quiz-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="width: 500px;">
+            <h4 style="color: #8c6b4f; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">особенности уровня "Я - Никита"</h4>
+            <h2 id="quiz-title" style="margin-top: 0; margin-bottom: 15px;">Проверка знаний DOM</h2>
+            <div class="modal-text-content">
+                <p id="quiz-question" style="font-size: 15px; margin-bottom: 20px; color: #cbd1d6; font-style: italic; text-align: center;"></p>
+                <div id="quiz-answers" style="display: flex; flex-direction: column; gap: 10px;">
+                    <!-- Кнопки создаются в JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer class="site-footer">
         <p>Разработано в учебных целях &copy; 2026. Все права сохранены за автором.</p>
     </footer>
 
     <script src="src/rooms.js"></script>
     <script src="src/state.js"></script>
-    <script src="src/questions.js"></script> <!-- НАШ НОВЫЙ ФАЙЛ -->
+    <script src="src/questions.js"></script>
     <script src="src/inventory.js"></script>
     <script src="src/navigation.js"></script>
     <script src="src/main.js"></script>
 </body>
-
-
-
 </html>

@@ -68,6 +68,11 @@ const resetGame = () => {
     updateUI()
     goToRoom("start")
     logContainer.innerHTML = '<p class="log-row system">Вы восстали из пепла и вошли в склеп...</p>'
+
+    document.getElementById("game-page").classList.add("hidden")
+    document.getElementById("landing-page").classList.remove("hidden")
+    document.getElementById("nav-play-btn").classList.remove("active")
+    document.getElementById("nav-main-btn").classList.add("active")
 }
 
 actionButtons.addEventListener('click', (event) => {
@@ -115,15 +120,18 @@ actionButtons.addEventListener('click', (event) => {
             const ansBtn = document.createElement("button")
             ansBtn.classList.add("btn")
             ansBtn.textContent = answerText
+            ansBtn.dataset.answerIndex = idx
             
-            ansBtn.addEventListener("click", () => {
+            ansBtn.addEventListener("click", (e) => {
                 quizModal.classList.add("hidden")
-                if (idx === randomQ.right) {
+                const chosenIdx = Number(e.target.dataset.answerIndex)
+                
+                if (chosenIdx === randomQ.right) {
                     pushToLog("Правильный ответ! Никита подтверждает ваши знания DOM.", "system")
                     executeAction()
                 } else {
-                    pushToLog("Неверно! Код выдал ошибку, вас ударило током от ловушки (-20 HP).", "damage")
-                    player.hp -= 20
+                    pushToLog("Неверно! Вы забыли базу DOM, ловушка наносит колоссальный урон (-50 HP).", "damage")
+                    player.hp -= 50
                     updateUI()
                 }
             })

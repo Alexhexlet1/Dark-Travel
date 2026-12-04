@@ -251,3 +251,10 @@ body {
 .spell-school li strong { color: #e6caa3; }
 
 .hidden { display: none !important; }
+
+.diff-buttons-group .diff-btn.active {
+    background: #590202 !important;
+    color: #f2dec4 !important;
+    border-color: #8c694f !important;
+    box-shadow: 0 0 10px rgba(89, 2, 2, 0.6);
+}
