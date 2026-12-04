@@ -10,4 +10,4 @@ let inventory = {
     mpPotions: 1
 }
 
-let currentDifficulty = "normal"
+currentDifficulty = "normal"

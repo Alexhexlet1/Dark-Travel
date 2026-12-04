@@ -52,27 +52,12 @@ const gameOver = () => {
     actionButtons.innerHTML = '<button class="btn" id="retry-btn">Воскреснуть</button>'
     pushToLog("Вы испустили дух...", "damage")
     
-    document.getElementById('retry-btn').addEventListener('click', resetGame)
-}
-
-const resetGame = () => {
-    player.hp = 100
-    player.mp = 80
-    player.gold = 150
-    inventory.hpPotions = 2
-    inventory.mpPotions = 1
-    
-    document.getElementById('potion-hp').textContent = `🧪 Зелье ОЗ (${inventory.hpPotions})`
-    document.getElementById('potion-mp').textContent = `🧪 Зелье ОМ (${inventory.mpPotions})`
-    
-    updateUI()
-    goToRoom("start")
-    logContainer.innerHTML = '<p class="log-row system">Вы восстали из пепла и вошли в склеп...</p>'
-
-    document.getElementById("game-page").classList.add("hidden")
-    document.getElementById("landing-page").classList.remove("hidden")
-    document.getElementById("nav-play-btn").classList.remove("active")
-    document.getElementById("nav-main-btn").classList.add("active")
+    document.getElementById('retry-btn').addEventListener('click', () => {
+        document.getElementById("game-page").classList.add("hidden")
+        document.getElementById("landing-page").classList.remove("hidden")
+        document.getElementById("nav-play-btn").classList.remove("active")
+        document.getElementById("nav-main-btn").classList.add("active")
+    })
 }
 
 actionButtons.addEventListener('click', (event) => {
@@ -99,13 +84,18 @@ actionButtons.addEventListener('click', (event) => {
         if (clickedButton.action === "move") {
             goToRoom(clickedButton.target)
         } else if (clickedButton.action === "reset") {
-            resetGame()
+            document.getElementById("game-page").classList.add("hidden")
+            document.getElementById("landing-page").classList.remove("hidden")
+            document.getElementById("nav-play-btn").classList.remove("active")
+            document.getElementById("nav-main-btn").classList.add("active")
         }
 
         updateUI()
     }
 
-    if (currentDifficulty === "nikita" && clickedButton.action !== "reset") {
+    const isBackBtn = clickedButton.text.toLowerCase().includes("назад")
+
+    if (currentDifficulty === "nikita" && clickedButton.action !== "reset" && !isBackBtn) {
         const quizModal = document.getElementById("quiz-modal")
         const quizQuestion = document.getElementById("quiz-question")
         const quizAnswers = document.getElementById("quiz-answers")
