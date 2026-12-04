@@ -240,3 +240,53 @@ body {
 .modal-content .btn { margin-top: 20px; width: 100%; }
 
 .hidden { display: none !important; }
+
+/* Стили для Книги Заклинаний в инструкции */
+.wide-modal {
+    width: 800px !important; /* Делаем окно шире под книгу */
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+.spellbook-title {
+    text-align: center;
+    margin: 25px 0 15px 0;
+    color: #e6caa3;
+    letter-spacing: 1px;
+}
+.spellbook-container {
+    max-height: 45vh;
+    overflow-y: auto;
+    padding-right: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Делим заклинания на две колонки */
+    gap: 20px;
+    border-top: 1px solid #3d2b1d;
+    padding-top: 15px;
+}
+/* Кастомизация скроллбара под стиль книги */
+.spellbook-container::-webkit-scrollbar { width: 6px; }
+.spellbook-container::-webkit-scrollbar-track { background: #170f0c; }
+.spellbook-container::-webkit-scrollbar-thumb { background: #4a3625; border-radius: 3px; }
+
+.spell-school h4 {
+    color: #b59269;
+    font-size: 15px;
+    margin-bottom: 8px;
+    font-style: italic;
+    border-bottom: 1px solid #241a15;
+    padding-bottom: 2px;
+}
+.spell-school ul {
+    list-style-type: none;
+    padding-left: 5px;
+}
+.spell-school li {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    color: #cbd1d6;
+}
+.spell-school li strong {
+    color: #e6caa3;
+}
