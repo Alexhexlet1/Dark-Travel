@@ -77,24 +77,59 @@ actionButtons.addEventListener('click', (event) => {
     const currentRoomData = dungeonMap[player.currentRoom]
     const clickedButton = currentRoomData.buttons[btnIndex]
 
-    if (clickedButton.hpEffect) player.hp += clickedButton.hpEffect
-    if (clickedButton.mpEffect) player.mp += clickedButton.mpEffect
-    if (clickedButton.goldReward) {
-        player.gold += clickedButton.goldReward
-        clickedButton.goldReward = 0 
+    const executeAction = () => {
+        if (clickedButton.hpEffect) player.hp += clickedButton.hpEffect
+        if (clickedButton.mpEffect) player.mp += clickedButton.mpEffect
+        if (clickedButton.goldReward) {
+            player.gold += clickedButton.goldReward
+            clickedButton.goldReward = 0 
+        }
+
+        let logType = "normal"
+        if (clickedButton.hpEffect && clickedButton.hpEffect < 0) logType = "damage"
+        if (clickedButton.goldReward > 0) logType = "system"
+        
+        pushToLog(clickedButton.log, logType)
+
+        if (clickedButton.action === "move") {
+            goToRoom(clickedButton.target)
+        } else if (clickedButton.action === "reset") {
+            resetGame()
+        }
+
+        updateUI()
     }
 
-    let logType = "normal"
-    if (clickedButton.hpEffect && clickedButton.hpEffect < 0) logType = "damage"
-    if (clickedButton.goldReward > 0) logType = "system"
-    
-    pushToLog(clickedButton.log, logType)
+    if (currentDifficulty === "nikita" && clickedButton.action !== "reset") {
+        const quizModal = document.getElementById("quiz-modal")
+        const quizQuestion = document.getElementById("quiz-question")
+        const quizAnswers = document.getElementById("quiz-answers")
+        
+        const randomQ = domQuestions[Math.floor(Math.random() * domQuestions.length)]
+        
+        quizQuestion.textContent = randomQ.q
+        quizAnswers.innerHTML = ""
+        quizModal.classList.remove("hidden")
 
-    if (clickedButton.action === "move") {
-        goToRoom(clickedButton.target)
-    } else if (clickedButton.action === "reset") {
-        resetGame()
+        randomQ.a.forEach((answerText, idx) => {
+            const ansBtn = document.createElement("button")
+            ansBtn.classList.add("btn")
+            ansBtn.textContent = answerText
+            
+            ansBtn.addEventListener("click", () => {
+                quizModal.classList.add("hidden")
+                if (idx === randomQ.right) {
+                    pushToLog("Правильный ответ! Никита подтверждает ваши знания DOM.", "system")
+                    executeAction()
+                } else {
+                    pushToLog("Неверно! Код выдал ошибку, вас ударило током от ловушки (-20 HP).", "damage")
+                    player.hp -= 20
+                    updateUI()
+                }
+            })
+            quizAnswers.appendChild(ansBtn)
+        })
+    } else {
+        executeAction()
     }
-
-    updateUI()
 })

@@ -126,6 +126,19 @@
             <button id="close-about-btn" class="btn" style="margin-top: 20px; width: 100%;">Вернуться к истокам</button>
         </div>
     </div>
+        <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ПРОВЕРКИ НИКИТЫ -->
+    <div id="quiz-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="width: 500px;">
+            <h2 id="quiz-title">Проверка знаний DOM</h2>
+            <div class="modal-text-content">
+                <p id="quiz-question" style="font-size: 16px; margin-bottom: 20px; color: #e6caa3; font-style: italic;"></p>
+                <div id="quiz-answers" style="display: flex; flex-direction: column; gap: 10px;">
+                    <!-- Кнопки ответов создадим через JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
         <!-- СТРАНИЦА 1: ГЛАВНЫЙ ЭКРАН (ЛЕНДИНГ) -->
     <main id="landing-page" class="main-landing">
         <section class="hero-section">
@@ -133,7 +146,15 @@
             <p class="hero-subtitle">Учебный проект: Текстовая браузерная RPG на чистом DOM API</p>
             
             <div class="hero-actions">
-                <button id="hero-start-btn" class="main-play-btn">Начать приключение</button>
+                <div class="hero-actions" style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                    <select id="difficulty-select" class="btn" style="font-family: 'Georgia', serif; font-size: 16px; padding: 10px 20px; background: #1c1310; color: #e6caa3; border-color: #4a3525;">
+                        <option value="easy">Легкий</option>
+                        <option value="normal" selected>Нормальный</option>
+                        <option value="nikita">Я — Никита</option>
+                     </select>
+                    <button id="hero-start-btn" class="main-play-btn">Начать приключение</button>
+                </div>
+
             </div>
         </section>
 
@@ -236,10 +257,12 @@
 
     <script src="src/rooms.js"></script>
     <script src="src/state.js"></script>
+    <script src="src/questions.js"></script> <!-- НАШ НОВЫЙ ФАЙЛ -->
     <script src="src/inventory.js"></script>
     <script src="src/navigation.js"></script>
     <script src="src/main.js"></script>
 </body>
+
 
 
 </html>

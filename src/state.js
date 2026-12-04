@@ -9,3 +9,5 @@ let inventory = {
     hpPotions: 2,
     mpPotions: 1
 }
+
+let currentDifficulty = "normal"

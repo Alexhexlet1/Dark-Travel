@@ -13,11 +13,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeAboutBtn = document.getElementById("close-about-btn")
 
     const openGame = () => {
+        const diffSelect = document.getElementById("difficulty-select")
+        currentDifficulty = diffSelect ? diffSelect.value : "normal"
+
+        if (currentDifficulty === "easy") {
+            alert("Ха! Слабакам здесь не место! В Darkest Corridor легкие приключения недоступны. Настоящие герои выбирают хардкор. Возвращайся, когда перестанешь бояться шорохов в темноте!")
+            if (diffSelect) diffSelect.value = "normal"
+            return
+        }
+
         landingPage.classList.add("hidden")
         gamePage.classList.remove("hidden")
         navMainBtn.classList.remove("active")
         if (navAboutBtn) navAboutBtn.classList.remove("active")
         navPlayBtn.classList.add("active")
+        
+        pushToLog(`Вы начали приключение на сложности: ${currentDifficulty === "nikita" ? "Я — Никита" : "Нормальная"}.`, "system")
     }
 
     const openMain = () => {
