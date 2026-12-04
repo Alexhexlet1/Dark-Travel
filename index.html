@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Darkest Corridor RPG</title>
     <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
-     <!-- Жестко управляемый слой фона подземелья -->
+
+    <!-- Жестко управляемый слой фона подземелья (Арт Full HD 16:9) -->
     <div class="site-bg-layer">
         <img src="bg-dungeon.jpg" alt="Dungeon Background">
     </div>
+
     <!-- ОБЩИЙ ХЭДЕР САЙТА -->
     <header class="site-header">
         <div class="logo-area">
@@ -21,12 +22,12 @@
         <nav class="site-nav">
             <button id="nav-main-btn" class="nav-link active">Главная</button>
             <button id="nav-guide-btn" class="nav-link">Инструкция</button>
-            <button id="nav-about-btn" class="nav-link">Об авторе</button>
+            <button id="nav-about-btn" class="nav-link">О проекте</button>
             <button id="nav-play-btn" class="nav-link highlight">Играть</button>
         </nav>
     </header>
 
-        <!-- МОДАЛЬНОЕ ОКНО "ИНСТРУКЦИЯ К ИГРЕ" -->
+    <!-- МОДАЛЬНОЕ ОКНО "ИНСТРУКЦИЯ И КНИГА ЗАКЛИНАНИЙ" -->
     <div id="guide-modal" class="modal-overlay hidden">
         <div class="modal-content wide-modal">
             <h2>Книга Заклинаний и Механики</h2>
@@ -109,8 +110,23 @@
         </div>
     </div>
 
-
-    <!-- СТРАНИЦА 1: ГЛАВНЫЙ ЭКРАН (ЛЕНДИНГ) -->
+    <!-- МОДАЛЬНОЕ ОКНО "О ПРОЕКТЕ" -->
+    <div id="about-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>О проекте</h2>
+            <div class="modal-text-content">
+                <p><strong>Летописец (Разработчик):</strong> Алекс</p>
+                <p><strong>Обитель (Колледж):</strong> Студент Хекслет колледжа</p>
+                <p><strong>Дисциплина:</strong> Разработка веб-приложений</p>
+                
+                <hr style="border: 0; border-top: 1px solid #3d2b1d; margin: 15px 0;">
+                
+                <p><strong>Суть работы:</strong> Это интерактивная текстовая игра, написанная на чистом JavaScript без использования сторонних фреймворков. Логика игры построена на обработке кликов пользователя, динамической смене текстов комнат, управлении инвентарем и визуальном изменении шкал здоровья и маны персонажа.</p>
+            </div>
+            <button id="close-about-btn" class="btn" style="margin-top: 20px; width: 100%;">Вернуться к истокам</button>
+        </div>
+    </div>
+        <!-- СТРАНИЦА 1: ГЛАВНЫЙ ЭКРАН (ЛЕНДИНГ) -->
     <main id="landing-page" class="main-landing">
         <section class="hero-section">
             <h1 class="hero-title">DARKEST CORRIDOR</h1>
@@ -137,10 +153,9 @@
 
     <!-- СТРАНИЦА 2: ИГРОВОЙ ИНТЕРФЕЙС -->
     <div id="game-page" class="game-view-wrapper hidden">
-        
         <div class="game-container">
             
-            <!-- ХЕДЕР ИГРЫ: Панель персонажа -->
+            <!-- ВЕРХНЯЯ ПАНЕЛЬ СТАТУСОВ (HUD) -->
             <header class="hud-panel">
                 <div class="player-profile">
                     <span class="player-name">Рыцарь Смерти</span>
@@ -150,13 +165,13 @@
                 <div class="bars-container">
                     <div class="stat-group">
                         <span class="stat-label">HP</span>
-                        <div class="bar-container hp-bg">
+                        <div class="bar-container">
                             <div id="hp-bar" class="bar-fill hp-fill" style="width: 100%;"></div>
                         </div>
                     </div>
                     <div class="stat-group">
                         <span class="stat-label">MP</span>
-                        <div class="bar-container mp-bg">
+                        <div class="bar-container">
                             <div id="mp-bar" class="bar-fill mp-fill" style="width: 80%;"></div>
                         </div>
                     </div>
@@ -168,24 +183,24 @@
                 </div>
             </header>
 
-            <!-- ЛЕВАЯ КОЛОНКА: Инвентарь и Экипировка -->
+            <!-- БОКОВАЯ ПАНЕЛЬ ИНВЕНТАРЯ -->
             <aside class="inventory-panel">
                 <h3 class="panel-title">Экипировка</h3>
                 <div class="equipment-slots">
-                    <div class="slot" id="slot-weapon" data-tooltip="Оружие">⚔️ Ржавый меч</div>
-                    <div class="slot" id="slot-armor" data-tooltip="Броня">🛡️ Обноски</div>
+                    <div class="slot" id="slot-weapon">⚔️ Ржавый меч</div>
+                    <div class="slot" id="slot-armor">🛡️ Обноски</div>
                 </div>
 
                 <h3 class="panel-title">Сумка</h3>
                 <div class="bag-slots">
-                    <button class="item-btn" id="potion-hp" data-item="potion-hp">🧪 Зелье ОЗ (2)</button>
-                    <button class="item-btn" id="potion-mp" data-item="potion-mp">🧪 Зелье ОМ (1)</button>
+                    <button class="item-btn" id="potion-hp">🧪 Зелье ОЗ (2)</button>
+                    <button class="item-btn" id="potion-mp">🧪 Зелье ОМ (1)</button>
                     <div class="slot empty">Пусто</div>
                     <div class="slot empty">Пусто</div>
                 </div>
             </aside>
 
-            <!-- ЦЕНТР: Экран локации -->
+            <!-- ЭКРАН ЛОКАЦИИ -->
             <main class="screen-panel">
                 <div id="active-effects" class="effects-list">
                     <span class="effect-badge buff">🔥 Ярость</span>
@@ -193,12 +208,7 @@
                 <img id="location-img" src="room1.jpg" alt="Локация подземелья">
             </main>
 
-            <!-- ПРАВАЯ НИЖНЯЯ ПАНЕЛЬ: Окно истории -->
-            <section class="story-panel">
-                <div id="story-text">Вы стоите перед тяжелой дубовой дверью. Из щелей тянет сыростью и едва уловимым запахом серы. Слышен далекий скрежет. Что предпримете?</div>
-            </section>
-
-            <!-- ЛЕВАЯ НИЖНЯЯ ПАНЕЛЬ: Лог боя -->
+            <!-- ЖУРНАЛ СОБЫТИЙ (ЛОГ) -->
             <section class="log-panel">
                 <h4 class="log-title">Журнал событий:</h4>
                 <div id="log-container" class="log-content">
@@ -206,11 +216,14 @@
                 </div>
             </section>
 
-            <!-- КНОПКИ ДЕЙСТВИЙ -->
+            <!-- ОКНО ИСТОРИИ -->
+            <section class="story-panel">
+                <div id="story-text">Вы стоите перед тяжелой дубовой дверью. Из щелей тянет сыростью и едва уловимым запахом серы. Слышен далекий скрежет. Что предпримете?</div>
+            </section>
+
+            <!-- ПАНЕЛЬ КНОПОК ДЕЙСТВИЙ -->
             <nav id="action-buttons" class="actions-panel">
-                <button class="btn" data-action="next">Выбить дверь плечом</button>
-                <button class="btn" data-action="magic">Использовать заклинание</button>
-                <button class="btn" data-action="search">Обыскать углы</button>
+                <!-- Кнопки генерируются динамически через JS -->
             </nav>
 
         </div>

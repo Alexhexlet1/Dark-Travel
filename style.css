@@ -1,16 +1,5 @@
 /* ==========================================================================
-   1. НАСТРОЙКА ЖИВОГО НЕЙРОСЕТЕВОГО ФОНА ПОДЗЕМЕЛЬЯ (ОБНОВЛЕННЫЙ)
-   ========================================================================== */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Georgia', 'Times New Roman', serif;
-    letter-spacing: 0.3px;
-}
-
-/* ==========================================================================
-   1. ЖЕСТКОЕ ИДЕАЛЬНОЕ ПОЗИЦИОНИРОВАНИЕ НАСТОЯЩЕЙ КАРТИНКИ ФОНА
+   1. НАСТРОЙКА ЖИВОГО НЕЙРОСЕТЕВОГО ФОНА И БАЗОВЫЕ СТИЛИ
    ========================================================================== */
 * {
     box-sizing: border-box;
@@ -39,37 +28,32 @@ body {
     left: 0;
     width: 100vw;
     height: 100vh;
-    z-index: -1; /* Уводим под игру */
+    z-index: -1;
     overflow: hidden;
     pointer-events: none;
 }
 
-/* Накладываем темную вуаль поверх картинки */
 .site-bg-layer::after {
     content: "";
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
     background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(8, 6, 5, 0.75));
 }
 
-/* Сама картинка: теперь мы можем управлять её масштабом и сдвигом на 100% */
 .site-bg-layer img {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: auto; /* Пропорции 16:9 сохраняются идеально */
-    
-    /* ЭТОТ РЫЧАГ ТЕПЕРЬ СРАБОТАЕТ ЖЕЛЕЗНО! 
-       Он принудительно поднимает картинку вверх на 100 пикселей, 
-       чтобы нижние надписи вылезли на экран. Если нужно поднять еще выше — поставь -130px или -150px */
+    height: auto;
     transform: translateY(-100px); 
 }
 
-
-
 /* ==========================================================================
-   2. ГЛАВНЫЙ ИНТЕРФЕЙС САЙТА (ШАПКА, ЛЕНДИНГ, НАВИГАЦИЯ, ПОДВАЛ)
+   2. ГЛАВНЫЙ ИНТЕРФЕЙС САЙТА (ШАПКА, ЛЕНДИНГ, НАВИГАЦИЯ)
    ========================================================================== */
 .site-header {
     width: 100%;
@@ -197,7 +181,7 @@ body {
 .bars-container { display: flex; gap: 30px; }
 .player-currency { font-size: 18px; color: #d4af37; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
 
-/* Алхимические пробирки HP и MP */
+/* Алхимические шкалы HP и MP */
 .stat-group { display: flex; align-items: center; gap: 10px; }
 .stat-label { font-size: 13px; font-weight: bold; color: #a67c52; font-family: sans-serif; }
 .bar-container { width: 170px; height: 14px; border: 1px solid #543d2b; background-color: #0d0806; padding: 1px; border-radius: 3px; }
@@ -210,7 +194,7 @@ body {
 .slot, .item-btn { background: #1c1310; color: #c4b3a5; border: 1px solid #423023; padding: 9px; font-size: 13px; border-radius: 2px; box-shadow: inset 0 0 5px rgba(0,0,0,0.5); }
 .empty { background: #0d0806; color: #4a3b32; border-style: dotted; box-shadow: none; }
 .item-btn { cursor: pointer; transition: all 0.2s ease; }
-.item-btn:hover { background: #2b1d18; color: #e6caa3; border-color: #8c694f; }
+.item-btn:hover { background: #2b1d18; color: #e6caa3; border-color: #8c6b4f; }
 
 #location-img { width: 100%; height: 100%; object-fit: cover; filter: sepia(50%) contrast(105%) brightness(65%); }
 .effects-list { position: absolute; top: 15px; left: 15px; display: flex; gap: 8px; z-index: 10; }
@@ -239,54 +223,31 @@ body {
 .modal-text-content { margin-top: 15px; color: #cbd1d6; font-size: 14px; line-height: 1.5; text-align: left; }
 .modal-content .btn { margin-top: 20px; width: 100%; }
 
-.hidden { display: none !important; }
-
-/* Стили для Книги Заклинаний в инструкции */
+/* Дополнительные стили для Книги Заклинаний */
 .wide-modal {
-    width: 800px !important; /* Делаем окно шире под книгу */
+    width: 800px !important;
     max-height: 85vh;
     display: flex;
     flex-direction: column;
 }
-.spellbook-title {
-    text-align: center;
-    margin: 25px 0 15px 0;
-    color: #e6caa3;
-    letter-spacing: 1px;
-}
+.spellbook-title { text-align: center; margin: 25px 0 15px 0; color: #e6caa3; letter-spacing: 1px; }
 .spellbook-container {
     max-height: 45vh;
     overflow-y: auto;
     padding-right: 10px;
     display: grid;
-    grid-template-columns: 1fr 1fr; /* Делим заклинания на две колонки */
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
     border-top: 1px solid #3d2b1d;
     padding-top: 15px;
 }
-/* Кастомизация скроллбара под стиль книги */
 .spellbook-container::-webkit-scrollbar { width: 6px; }
 .spellbook-container::-webkit-scrollbar-track { background: #170f0c; }
 .spellbook-container::-webkit-scrollbar-thumb { background: #4a3625; border-radius: 3px; }
 
-.spell-school h4 {
-    color: #b59269;
-    font-size: 15px;
-    margin-bottom: 8px;
-    font-style: italic;
-    border-bottom: 1px solid #241a15;
-    padding-bottom: 2px;
-}
-.spell-school ul {
-    list-style-type: none;
-    padding-left: 5px;
-}
-.spell-school li {
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 8px;
-    color: #cbd1d6;
-}
-.spell-school li strong {
-    color: #e6caa3;
-}
+.spell-school h4 { color: #b59269; font-size: 15px; margin-bottom: 8px; font-style: italic; border-bottom: 1px solid #241a15; padding-bottom: 2px; }
+.spell-school ul { list-style-type: none; padding-left: 5px; }
+.spell-school li { font-size: 13px; line-height: 1.5; margin-bottom: 8px; color: #cbd1d6; }
+.spell-school li strong { color: #e6caa3; }
+
+.hidden { display: none !important; }
