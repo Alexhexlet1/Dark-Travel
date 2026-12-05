@@ -80,7 +80,7 @@ const resetGame = () => {
     
     updateUI()
     goToRoom("start")
-    logContainer.innerHTML = '<p class="log-row system">Вы восстали из пепла и вошли時代のсклеп...</p>'
+    logContainer.innerHTML = '<p class="log-row system">Вы восстали из пепла и вошли в склеп...</p>'
 }
 
 actionButtons.addEventListener('click', (event) => {
