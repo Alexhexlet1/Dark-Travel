@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById('log-container').innerHTML = '<p class="log-row system">Вы восстали из пепла и вошли в склеп...</p>'
     }
 
-    const openGame = () => {
+         const openGame = () => {
         if (currentDifficulty === "easy") {
             alert("Ха! Слабакам здесь не место! В Darkest Corridor легкие приключения недоступны. Настоящие герои выбирают хардкор. Возвращайся, когда перестанешь бояться шорохов в темноте!")
             return
@@ -50,10 +50,33 @@ document.addEventListener("DOMContentLoaded", () => {
         if (navAboutBtn) navAboutBtn.classList.remove("active")
         navPlayBtn.classList.add("active")
         
-        if (currentDifficulty === "normal") diffIndicator.textContent = "Сложность: Нормальная"
-        if (currentDifficulty === "nikita") diffIndicator.textContent = "Сложность: Я — Никита"
+        if (currentDifficulty === "normal") {
+            diffIndicator.textContent = "Сложность: Нормальная"
+            resetGame()
+        }
         
-        resetGame()
+        if (currentDifficulty === "nikita") {
+            diffIndicator.textContent = "Сложность: Я — Никита"
+            resetGame()
+            
+            pushToLog("Запуск протокола 'Я — Никита'...", "system")
+            pushToLog("Сканирование структуры страниц колледжа...", "system")
+            pushToLog("И заставлял страдать... Ловушки активированы!", "damage")
+            pushToLog("ПОДКЛЮЧЕН МОДУЛЬ 'ПРОКЛЯТЫЙ СТАРЫЙ DOM' v19.80", "damage")
+
+            const kishModal = document.getElementById("kish-modal")
+            const closeKishBtn = document.getElementById("close-kish-btn")
+
+            if (kishModal) {
+                kishModal.classList.remove("hidden")
+            }
+
+            if (closeKishBtn && kishModal) {
+                closeKishBtn.addEventListener("click", () => {
+                    kishModal.classList.add("hidden")
+                })
+            }
+        }
     }
 
     const openMain = () => {
