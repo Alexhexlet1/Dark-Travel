@@ -1,3 +1,9 @@
+import { dungeonMap } from './rooms.js'
+import { Hero, Backpack, GameConfig } from './state.js'
+import { domQuestions } from './questions.js'
+import { initInventory } from './inventory.js'
+import { initNavigation } from './navigation.js'
+
 const hpBar = document.getElementById('hp-bar')
 const mpBar = document.getElementById('mp-bar')
 const goldVal = document.getElementById('gold-val')
@@ -6,9 +12,13 @@ const storyText = document.getElementById('story-text')
 const actionButtons = document.getElementById('action-buttons')
 const logContainer = document.getElementById('log-container')
 
+let player = new Hero()
+let inventory = new Backpack()
+const gameStore = new GameConfig()
+
 const updateUI = () => {
-    player.hp = Math.max(0, Math.min(100, player.hp))
-    player.mp = Math.max(0, Math.min(100, player.mp))
+    player.modifyHp(0)
+    player.modifyMp(0)
 
     hpBar.style.width = player.hp + '%'
     mpBar.style.width = player.mp + '%'
@@ -53,11 +63,24 @@ const gameOver = () => {
     pushToLog("Вы испустили дух...", "damage")
     
     document.getElementById('retry-btn').addEventListener('click', () => {
+        resetGame()
         document.getElementById("game-page").classList.add("hidden")
         document.getElementById("landing-page").classList.remove("hidden")
         document.getElementById("nav-play-btn").classList.remove("active")
         document.getElementById("nav-main-btn").classList.add("active")
     })
+}
+
+const resetGame = () => {
+    player.reset()
+    inventory.reset()
+    
+    document.getElementById('potion-hp').textContent = `🧪 Зелье ОЗ (${inventory.hpPotions})`
+    document.getElementById('potion-mp').textContent = `🧪 Зелье ОМ (${inventory.mpPotions})`
+    
+    updateUI()
+    goToRoom("start")
+    logContainer.innerHTML = '<p class="log-row system">Вы восстали из пепла и вошли時代のсклеп...</p>'
 }
 
 actionButtons.addEventListener('click', (event) => {
@@ -68,22 +91,32 @@ actionButtons.addEventListener('click', (event) => {
     const clickedButton = currentRoomData.buttons[btnIndex]
 
     const executeAction = () => {
-        if (clickedButton.hpEffect) player.hp += clickedButton.hpEffect
-        if (clickedButton.mpEffect) player.mp += clickedButton.mpEffect
-        if (clickedButton.goldReward) {
-            player.gold += clickedButton.goldReward
-            clickedButton.goldReward = 0 
+        if (clickedButton.hpEffect) player.modifyHp(clickedButton.hpEffect)
+        if (clickedButton.mpEffect) player.modifyMp(clickedButton.mpEffect)
+        
+        let rewarded = false
+        if (typeof clickedButton.goldReward === 'number' && clickedButton.lootId) {
+            if (!player.collectedLoots.includes(clickedButton.lootId)) {
+                player.modifyGold(clickedButton.goldReward)
+                player.collectedLoots.push(clickedButton.lootId)
+                rewarded = true
+            }
         }
 
         let logType = "normal"
         if (clickedButton.hpEffect && clickedButton.hpEffect < 0) logType = "damage"
-        if (clickedButton.goldReward > 0) logType = "system"
+        if (rewarded) logType = "system"
         
-        pushToLog(clickedButton.log, logType)
+        if (clickedButton.action === "loot" && !rewarded) {
+            pushToLog("Здесь больше ничего нет.", "normal")
+        } else {
+            pushToLog(clickedButton.log, logType)
+        }
 
         if (clickedButton.action === "move") {
             goToRoom(clickedButton.target)
         } else if (clickedButton.action === "reset") {
+            resetGame()
             document.getElementById("game-page").classList.add("hidden")
             document.getElementById("landing-page").classList.remove("hidden")
             document.getElementById("nav-play-btn").classList.remove("active")
@@ -95,7 +128,7 @@ actionButtons.addEventListener('click', (event) => {
 
     const isBackBtn = clickedButton.text.toLowerCase().includes("назад")
 
-    if (currentDifficulty === "nikita" && clickedButton.action !== "reset" && !isBackBtn) {
+    if (gameStore.currentDifficulty === "nikita" && clickedButton.action !== "reset" && !isBackBtn) {
         const quizModal = document.getElementById("quiz-modal")
         const quizQuestion = document.getElementById("quiz-question")
         const quizAnswers = document.getElementById("quiz-answers")
@@ -121,7 +154,7 @@ actionButtons.addEventListener('click', (event) => {
                     executeAction()
                 } else {
                     pushToLog("Неверно! Вы забыли базу DOM, ловушка наносит колоссальный урон (-50 HP).", "damage")
-                    player.hp -= 50
+                    player.modifyHp(-50)
                     updateUI()
                 }
             })
@@ -131,3 +164,6 @@ actionButtons.addEventListener('click', (event) => {
         executeAction()
     }
 })
+
+initInventory(player, inventory, updateUI, pushToLog)
+initNavigation(gameStore, resetGame, updateUI, goToRoom, pushToLog)

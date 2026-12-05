@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+export const initNavigation = (gameStore, resetGame, updateUI, goToRoom, pushToLog) => {
     const landingPage = document.getElementById("landing-page")
     const gamePage = document.getElementById("game-page")
     const guideModal = document.getElementById("guide-modal")
@@ -19,27 +19,12 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.addEventListener("click", () => {
             diffButtons.forEach(b => b.classList.remove("active"))
             btn.classList.add("active")
-            currentDifficulty = btn.dataset.diff
+            gameStore.setDifficulty(btn.dataset.diff)
         })
     })
 
-    const resetGame = () => {
-        player.hp = 100
-        player.mp = 80
-        player.gold = 150
-        inventory.hpPotions = 2
-        inventory.mpPotions = 1
-        
-        document.getElementById('potion-hp').textContent = `🧪 Зелье ОЗ (${inventory.hpPotions})`
-        document.getElementById('potion-mp').textContent = `🧪 Зелье ОМ (${inventory.mpPotions})`
-        
-        updateUI()
-        goToRoom("start")
-        document.getElementById('log-container').innerHTML = '<p class="log-row system">Вы восстали из пепла и вошли в склеп...</p>'
-    }
-
-         const openGame = () => {
-        if (currentDifficulty === "easy") {
+    const openGame = () => {
+        if (gameStore.currentDifficulty === "easy") {
             alert("Ха! Слабакам здесь не место! В Darkest Corridor легкие приключения недоступны. Настоящие герои выбирают хардкор. Возвращайся, когда перестанешь бояться шорохов в темноте!")
             return
         }
@@ -50,12 +35,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (navAboutBtn) navAboutBtn.classList.remove("active")
         navPlayBtn.classList.add("active")
         
-        if (currentDifficulty === "normal") {
+        if (gameStore.currentDifficulty === "normal") {
             diffIndicator.textContent = "Сложность: Нормальная"
             resetGame()
         }
         
-        if (currentDifficulty === "nikita") {
+        if (gameStore.currentDifficulty === "nikita") {
             diffIndicator.textContent = "Сложность: Я — Никита"
             resetGame()
             
@@ -112,4 +97,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
     updateUI()
     goToRoom("start")
-})
+}
