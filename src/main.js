@@ -16,6 +16,10 @@ let player = new Hero()
 let inventory = new Backpack()
 const gameStore = new GameConfig()
 
+const bgMusic = new Audio('../audio/mainTheme.mp3')
+bgMusic.loop = true
+bgMusic.volume = 0.4
+
 const updateUI = () => {
     player.modifyHp(0)
     player.modifyMp(0)
@@ -58,6 +62,7 @@ const goToRoom = (roomKey) => {
 }
 
 const gameOver = () => {
+    //bgMusic.pause()
     storyText.textContent = "Вы погибли в темных глубинах коридора... Ваше приключение окончено."
     actionButtons.innerHTML = '<button class="btn" id="retry-btn">Воскреснуть</button>'
     pushToLog("Вы испустили дух...", "damage")
@@ -166,4 +171,4 @@ actionButtons.addEventListener('click', (event) => {
 })
 
 initInventory(player, inventory, updateUI, pushToLog)
-initNavigation(gameStore, resetGame, updateUI, goToRoom, pushToLog)
+initNavigation(gameStore, resetGame, updateUI, goToRoom, pushToLog, bgMusic)

@@ -1,4 +1,4 @@
-export const initNavigation = (gameStore, resetGame, updateUI, goToRoom, pushToLog) => {
+export const initNavigation = (gameStore, resetGame, updateUI, goToRoom, pushToLog, bgMusic) => {
     const landingPage = document.getElementById("landing-page")
     const gamePage = document.getElementById("game-page")
     const guideModal = document.getElementById("guide-modal")
@@ -28,6 +28,8 @@ export const initNavigation = (gameStore, resetGame, updateUI, goToRoom, pushToL
             alert("Ха! Слабакам здесь не место! В Darkest Corridor легкие приключения недоступны. Настоящие герои выбирают хардкор. Возвращайся, когда перестанешь бояться шорохов в темноте!")
             return
         }
+        
+        bgMusic.play()
 
         landingPage.classList.add("hidden")
         gamePage.classList.remove("hidden")
