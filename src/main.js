@@ -16,7 +16,7 @@ let player = new Hero()
 let inventory = new Backpack()
 const gameStore = new GameConfig()
 
-const bgMusic = new Audio('../audio/mainTheme.mp3')
+const bgMusic = new Audio('./audio/mainTheme.mp3')
 bgMusic.loop = true
 bgMusic.volume = 0.4
 
