@@ -3,6 +3,7 @@ import { Hero, Backpack, GameConfig } from './state.js'
 import { domQuestions } from './questions.js'
 import { initInventory } from './inventory.js'
 import { initNavigation } from './navigation.js'
+import { QuizManager } from './quiz.js'
 
 const hpBar = document.getElementById('hp-bar')
 const mpBar = document.getElementById('mp-bar')
@@ -15,7 +16,7 @@ const logContainer = document.getElementById('log-container')
 let player = new Hero()
 let inventory = new Backpack()
 const gameStore = new GameConfig()
-let availableQuestions = [...domQuestions]
+const quiz = new QuizManager()
 
 const bgMusic = new Audio('./audio/mainTheme.mp3')
 bgMusic.loop = true
@@ -135,46 +136,21 @@ actionButtons.addEventListener('click', (event) => {
     const isBackBtn = clickedButton.text.toLowerCase().includes("назад")
 
     if (gameStore.currentDifficulty === "nikita" && clickedButton.action !== "reset" && !isBackBtn) {
-        const quizModal = document.getElementById("quiz-modal")
-        const quizQuestion = document.getElementById("quiz-question")
-        const quizAnswers = document.getElementById("quiz-answers")
-        
-        if (availableQuestions.length === 0) {
-            availableQuestions = [...domQuestions] // Если все 100 вопросов кончились, обновляем пул
-        }
-
-        const randomIdx = Math.floor(Math.random() * availableQuestions.length) //Стандартный рандомайзер для игр
-        const randomQ = availableQuestions[randomIdx]
-        availableQuestions.splice(randomIdx, 1) // Удаляем этот вопрос, чтобы он больше не выпал. Метод .splice(x,y) удаляет в массиве 'y' количество элементов, начиная с индекса 'x'
-        
-        quizQuestion.textContent = randomQ.q
-        quizAnswers.innerHTML = ""
-        quizModal.classList.remove("hidden")
-
-        randomQ.a.forEach((answerText, idx) => {
-            const ansBtn = document.createElement("button")
-            ansBtn.classList.add("btn")
-            ansBtn.textContent = answerText
-            ansBtn.dataset.answerIndex = idx
-            
-            ansBtn.addEventListener("click", (e) => {
-                quizModal.classList.add("hidden")
-                const chosenIdx = Number(e.target.dataset.answerIndex)
-                
-                if (chosenIdx === randomQ.right) {
-                    pushToLog("Правильный ответ! Никита подтверждает ваши знания DOM.", "system")
-                    executeAction()
-                } else {
-                    pushToLog("Неверно! Вы забыли базу DOM, ловушка наносит колоссальный урон (-50 HP).", "damage")
-                    player.modifyHp(-50)
-                    updateUI()
-                }
-            })
-            quizAnswers.appendChild(ansBtn)
-        })
+        quiz.showQuiz(
+            () => {
+                pushToLog("Правильный ответ! Никита подтверждает ваши знания DOM.", "system")
+                executeAction()
+            },
+            () => {
+                pushToLog("Неверно! Вы забыли базу DOM, ловушка наносит колоссальный урон (-50 HP).", "damage")
+                player.modifyHp(-50)
+                updateUI()
+            }
+        )
     } else {
         executeAction()
     }
+
 })
 
 initInventory(player, inventory, updateUI, pushToLog)
