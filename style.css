@@ -258,3 +258,140 @@ body {
     border-color: #8c694f !important;
     box-shadow: 0 0 10px rgba(89, 2, 2, 0.6);
 }
+
+/* ==========================================================================
+   4. АДАПТИВНАЯ МОБИЛЬНАЯ ВЕРСИЯ (ВКЛЮЧАЕТСЯ ТОЛЬКО НА ЭКРАНАХ ДО 1150px)
+   ========================================================================== */
+@media screen and (max-width: 1150px) {
+    /* Настройка базовых отступов и отключение зума на кнопках */
+    body {
+        padding: 10px;
+    }
+
+    button, .btn, .item-btn {
+        touch-action: manipulation;
+    }
+
+    /* Адаптация шапки и лендинга */
+    .site-header, .main-landing {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 20px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .site-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .hero-section {
+        padding: 30px 15px;
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* ПЕРЕСТРОЙКА ИГРОВОЙ СЕТКИ В РЕЖИМ КОЛОНКИ (Кнопки больше не заслонят текст) */
+    .game-container {
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column; /* Элементы идут строго друг за другом сверху вниз */
+        height: auto;
+        outline: 2px solid #140d0a;
+    }
+
+    /* Настройка HUD (Шкалы здоровья и маны) */
+    .hud-panel {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+        height: auto;
+    }
+
+    .bars-container {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .bar-container {
+        width: 100%; /* Шкалы растягиваются на всю ширину мобильного экрана */
+    }
+
+    /* Панель картинки локации */
+    .screen-panel {
+        height: 200px; /* Фиксируем небольшую высоту для картинки, чтобы занимала меньше места */
+    }
+
+    /* Инвентарь */
+    .inventory-panel {
+        border-right: none;
+        border-bottom: 2px solid #3d2b1d;
+        padding: 15px;
+    }
+
+    /* ТЕКСТ ИСТОРИИ (Теперь у него свободная высота, он не зажмет кнопки) */
+    .story-panel {
+        border-right: none;
+        border-bottom: 2px solid #3d2b1d;
+        padding: 20px 15px;
+        max-height: 300px; /* Если текста будет слишком много, появится аккуратная прокрутка */
+        overflow-y: auto;
+    }
+
+    /* КНОПКИ ДЕЙСТВИЙ (Находятся строго под текстом и не накладываются) */
+    .actions-panel {
+        padding: 15px;
+        border-bottom: 2px solid #3d2b1d;
+        background: #150e0b;
+    }
+
+    /* Панель логов уходит в самый низ */
+    .log-panel {
+        height: 180px;
+    }
+
+    .log-content {
+        height: 100%;
+    }
+
+    /* Адаптация модальных окон (Гримуар, Никита) */
+    .modal-content, .wide-modal {
+        width: 95% !important;
+        max-width: 95% !important;
+        padding: 20px 15px;
+        margin: 10px;
+    }
+
+    .spellbook-container {
+        grid-template-columns: 1fr; /* В гримуаре заклинания выстраиваются в один ряд */
+        max-height: 50vh;
+    }
+
+    .spellbook-container {
+        grid-template-columns: 1fr; /* В гримуаре заклинания выстраиваются в один ряд */
+        max-height: 50vh;
+    }
+
+    .btn {
+        padding: 8px 12px; 
+        font-size: 13px;    
+    }
+
+    .main-play-btn {
+        padding: 10px 25px; 
+        font-size: 16px;    
+    }
+}
+
