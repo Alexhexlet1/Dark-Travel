@@ -15,6 +15,7 @@ const logContainer = document.getElementById('log-container')
 let player = new Hero()
 let inventory = new Backpack()
 const gameStore = new GameConfig()
+let availableQuestions = [...domQuestions]
 
 const bgMusic = new Audio('./audio/mainTheme.mp3')
 bgMusic.loop = true
@@ -138,7 +139,13 @@ actionButtons.addEventListener('click', (event) => {
         const quizQuestion = document.getElementById("quiz-question")
         const quizAnswers = document.getElementById("quiz-answers")
         
-        const randomQ = domQuestions[Math.floor(Math.random() * domQuestions.length)]
+        if (availableQuestions.length === 0) {
+            availableQuestions = [...domQuestions] // Если все 100 вопросов кончились, обновляем пул
+        }
+
+        const randomIdx = Math.floor(Math.random() * availableQuestions.length) //Стандартный рандомайзер для игр
+        const randomQ = availableQuestions[randomIdx]
+        availableQuestions.splice(randomIdx, 1) // Удаляем этот вопрос, чтобы он больше не выпал. Метод .splice(x,y) удаляет в массиве 'y' количество элементов, начиная с индекса 'x'
         
         quizQuestion.textContent = randomQ.q
         quizAnswers.innerHTML = ""
