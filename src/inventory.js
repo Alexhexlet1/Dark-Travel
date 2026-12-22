@@ -1,38 +1,54 @@
-export const initInventory = (player, inventory, updateUI, pushToLog) => {
-    const potionHpBtn = document.getElementById('potion-hp')
-    const potionMpBtn = document.getElementById('potion-mp')
+import { pushToLog } from './logger.js'
 
-    if (potionHpBtn) {
-        potionHpBtn.addEventListener('click', () => {
-            if (player.hp === 100) {
-                pushToLog("У вас уже максимальное здоровье!", "system")
+const potionHpBtn = document.getElementById('potion-hp')
+const potionMpBtn = document.getElementById('potion-mp')
+
+export const updateInventoryUI = (inventory) => {
+    if (potionHpBtn) potionHpBtn.textContent = `🧪 Зелье ОЗ (${inventory.hpPotions})`
+    if (potionMpBtn) potionMpBtn.textContent = `🧪 Зелье ОМ (${inventory.mpPotions})`
+}
+
+export const initInventory = (player, inventory, updateUI) => {
+    const setupPotion = (btn, statKey, modifyStat, potionKey, label, fullMsg, useMsg, emptyMsg) => {
+        //условие всего лишь проверяет наличие кнопки на странице, чтобы не выкинуло ошибку, дальше обычный слушатель события
+        //если функций булет больше, то потом здесь можно ввести полиморфизм
+        if (!btn) return
+
+        btn.addEventListener('click', () => {
+            if (player[statKey] === 100) {
+                pushToLog(fullMsg, "system")
                 return
             }
-            if (inventory.usePotion('hpPotions')) {
-                player.modifyHp(30)
-                potionHpBtn.textContent = `🧪 Зелье ОЗ (${inventory.hpPotions})`
-                pushToLog("Вы выпили Зелье ОЗ и восстановили 30 здоровья.", "system")
+            if (inventory.usePotion(potionKey)) {
+                modifyStat(30)
+                btn.textContent = `🧪 ${label} (${inventory[potionKey]})`
+                pushToLog(useMsg, "system")
                 updateUI()
             } else {
-                pushToLog("У вас закончились зелья здоровья!", "damage")
+                pushToLog(emptyMsg, "damage")
             }
         })
     }
 
-    if (potionMpBtn) {
-        potionMpBtn.addEventListener('click', () => {
-            if (player.mp === 100) {
-                pushToLog("У вас уже вся мана полная!", "system")
-                return
-            }
-            if (inventory.usePotion('mpPotions')) {
-                player.modifyMp(30)
-                potionMpBtn.textContent = `🧪 Зелье ОМ (${inventory.mpPotions})`
-                pushToLog("Вы выпили Зелье ОМ и восстановили 30 маны.", "system")
-                updateUI()
-            } else {
-                pushToLog("У вас закончились зелья маны!", "damage")
-            }
-        })
-    }
+    setupPotion(
+        potionHpBtn,
+        'hp',
+        (val) => player.modifyHp(val),
+        'hpPotions',
+        'Зелье ОЗ',
+        "У вас уже максимальное здоровье!",
+        "Вы выпили Зелье ОЗ и восстановили 30 здоровья.",
+        "У вас закончились зелья здоровья!"
+    )
+
+    setupPotion(
+        potionMpBtn,
+        'mp',
+        (val) => player.modifyMp(val),
+        'mpPotions',
+        'Зелье ОМ',
+        "У вас уже вся мана полная!",
+        "Вы выпили Зелье ОМ и восстановили 30 маны.",
+        "У вас закончились зелья маны!"
+    )
 }

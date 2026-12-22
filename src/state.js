@@ -1,10 +1,7 @@
+//класс состояния героя из здоровья, маны, золота и методы для изменения этого
 export class Hero {
     constructor() {
-        this.hp = 100
-        this.mp = 80
-        this.gold = 150
-        this.currentRoom = "start"
-        this.collectedLoots = []
+        this.reset()
     }
 
     modifyHp(amount) {
@@ -24,19 +21,36 @@ export class Hero {
         this.mp = 80
         this.gold = 150
         this.currentRoom = "start"
-        this.collectedLoots = []
     }
 }
 
+//класс для отслеживания собранного лута в подземелье
+export class LootTracker {
+    constructor() {
+        this.reset()
+    }
+
+    collect(lootId) {
+        if (this.collected.includes(lootId)) return false
+        
+        this.collected.push(lootId)
+        return true
+    }
+
+    reset() {
+        this.collected = []
+    }
+}
+
+//экземпляр класса инвентаря, есть дефолтные значения, сброс до них и использование, если в текущей игре еще остались ингридиенты
 export class Backpack {
     constructor() {
-        this.hpPotions = 2
-        this.mpPotions = 1
+        this.reset()
     }
 
     usePotion(type) {
         if (this[type] > 0) {
-            this[type]--
+            this[type] -= 1
             return true
         }
         return false
@@ -48,6 +62,7 @@ export class Backpack {
     }
 }
 
+//устаналивает уровень сложности по дфеолту средний, но можно поменять на сложный
 export class GameConfig {
     constructor() {
         this.currentDifficulty = "normal"

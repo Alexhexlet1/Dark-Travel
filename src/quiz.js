@@ -1,12 +1,22 @@
 import { domQuestions } from './questions.js'
 
 export class QuizManager {
+    //присваиваем экземпляру класса массив объектов из вопросов викторины
+    //создаем массив доступных вопросов, который будем использовать, чтобы избегать повторов
     constructor() {
         this.allQuestions = domQuestions
         this.availableQuestions = [...this.allQuestions]
+
+        //создаем переменные модального окна, вопроса и ответов
+        this.quizModal = document.getElementById("quiz-modal")
+        this.quizQuestion = document.getElementById("quiz-question")
+        this.quizAnswers = document.getElementById("quiz-answers")
     }
 
-    getRandomQuestion() {
+    //возвращает объект вопроса (вопрос, варианты ответов, правильный ответ) из файла questions.js
+    //проверяет не пустой ли список вопросов текущий и если пустой, то обновляет его
+    //после выбора вопроса удаляет его из массива доступных вопросов в текущем экземпляре
+    getRandomQuestion() { 
         if (this.availableQuestions.length === 0) {
             this.availableQuestions = [...this.allQuestions]
         }
@@ -17,35 +27,35 @@ export class QuizManager {
     }
 
     // Новый метод, который берёт на себя ВСЮ работу с HTML-окном
+    // На вход получает две функции из main.js, первая выполняется в случае правильного ответа, вторая в случае неправильного
     showQuiz(onCorrect, onWrong) {
-        const quizModal = document.getElementById("quiz-modal")
-        const quizQuestion = document.getElementById("quiz-question")
-        const quizAnswers = document.getElementById("quiz-answers")
-
+        //берем рандомный вопрос методом нашего класса
         const randomQ = this.getRandomQuestion()
 
-        quizQuestion.textContent = randomQ.q
-        quizAnswers.innerHTML = ""
-        quizModal.classList.remove("hidden")
+        //заполняем текст вопроса, убирает предыдущие ответы пролшого вопроса и убираем класс модального окна "скрытое"
+        this.quizQuestion.textContent = randomQ.q
+        this.quizAnswers.innerHTML = ""
+        this.quizModal.classList.remove("hidden")
 
         randomQ.a.forEach((answerText, idx) => {
+            //создаем html-тег с названием button, даем ему класс btn
             const ansBtn = document.createElement("button")
             ansBtn.classList.add("btn")
             ansBtn.textContent = answerText
-            ansBtn.dataset.answerIndex = idx
+            
+            //вешаем на каждую кнопку сразу обработчик клика
+            ansBtn.addEventListener("click", () => {
+                this.quizModal.classList.add("hidden")
 
-            ansBtn.addEventListener("click", (e) => {
-                quizModal.classList.add("hidden")
-                const chosenIdx = Number(e.target.dataset.answerIndex)
-
-                // Проверяем ответ и вызываем нужную функцию, которую нам передал main.js
-                if (chosenIdx === randomQ.right) {
+                if (idx === randomQ.right) {
                     onCorrect()
                 } else {
                     onWrong()
                 }
             })
-            quizAnswers.appendChild(ansBtn)
+
+            //после создания каждой кнопки и добавления обработчика событий добавяляем ее в модальное окно в область вариантов ответов
+            this.quizAnswers.appendChild(ansBtn)
         })
     }
 }

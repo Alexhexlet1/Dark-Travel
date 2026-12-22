@@ -1,0 +1,143 @@
+import { dungeonMap } from './rooms.js'
+import { initInventory, updateInventoryUI } from './inventory.js'
+import { QuizManager } from './quiz.js'
+import { pushToLog, clearLog } from './logger.js'
+import { gameOver } from './gameover.js'
+import { Hero, Backpack, GameConfig, LootTracker } from './state.js'
+import { initNavigation, openMain } from './navigation.js'
+
+export class Game {
+    constructor() {
+        this.hpBar = document.getElementById('hp-bar')
+        this.mpBar = document.getElementById('mp-bar')
+        this.goldVal = document.getElementById('gold-val')
+        this.locationImg = document.getElementById('location-img')
+        this.storyText = document.getElementById('story-text')
+        this.actionButtons = document.getElementById('action-buttons')
+
+        this.player = new Hero() //создает объект состояния игрока: здоровье, мана, золото
+        this.inventory = new Backpack() //создает объект инвентаря: алхимические ингридиенты и т.д.
+        this.gameStore = new GameConfig() //устаналивает нормальный режим сложности и есть метод для изменения сложности в файле state.js
+        this.quiz = new QuizManager() //создаем объект викторины для высокого уровня сложности
+        this.lootTracker = new LootTracker() //отслеживает собранный лут в локациях
+    }
+
+    init() {
+        this.bindEvents()
+        initInventory(this.player, this.inventory, () => this.updateUI())
+        initNavigation(
+            this.gameStore, 
+            () => this.reset(), 
+            () => this.updateUI(), 
+            (roomKey) => this.goToRoom(roomKey)
+        )
+    }
+
+    updateUI() {
+        //просто страховка на случай, если вышли со здоровьем и маной за пределы шкал, можно убрать из текущей версии
+        this.player.modifyHp(0)
+        this.player.modifyMp(0)
+
+        this.hpBar.style.width = this.player.hp + '%'
+        this.mpBar.style.width = this.player.mp + '%'
+        this.goldVal.textContent = this.player.gold
+
+        if (this.player.hp <= 0) {
+            gameOver(() => this.reset())
+        }
+    }
+
+    goToRoom(roomKey) {
+        this.player.currentRoom = roomKey
+        const room = dungeonMap[roomKey]
+
+        this.storyText.textContent = room.text
+        this.locationImg.src = room.img
+
+        this.actionButtons.innerHTML = ""
+
+        room.buttons.forEach((btnData, index) => {
+            const button = document.createElement('button')
+            button.classList.add('btn')
+            button.textContent = btnData.text
+            button.dataset.index = index 
+            this.actionButtons.appendChild(button)
+        })
+    }
+
+    reset() {
+        this.player.reset()
+        this.inventory.reset()
+        this.lootTracker.reset()
+        
+        updateInventoryUI(this.inventory)
+        
+        this.updateUI()
+        this.goToRoom("start")
+        clearLog("Вы восстали из пепла и вошли в склеп...")
+    }
+
+    bindEvents() {
+        this.actionButtons.addEventListener('click', (event) => {
+            if (!event.target.classList.contains('btn')) return
+
+            const btnIndex = event.target.dataset.index
+            const currentRoomData = dungeonMap[this.player.currentRoom]
+            const clickedButton = currentRoomData.buttons[btnIndex]
+
+            const executeAction = () => {
+                if (clickedButton.hpEffect) this.player.modifyHp(clickedButton.hpEffect)
+                if (clickedButton.mpEffect) this.player.modifyMp(clickedButton.mpEffect)
+                
+                let rewarded = false
+                if (typeof clickedButton.goldReward === 'number' && clickedButton.lootId) {
+                    if (this.lootTracker.collect(clickedButton.lootId)) {
+                        this.player.modifyGold(clickedButton.goldReward)
+                        rewarded = true
+                     }
+                }
+
+                let logType = "normal"
+                if (clickedButton.hpEffect && clickedButton.hpEffect < 0) logType = "damage"
+                if (rewarded) logType = "system"
+                
+                if (clickedButton.action === "loot" && !rewarded) {
+                    pushToLog("Здесь больше ничего нет.", "normal")
+                } else {
+                    pushToLog(clickedButton.log, logType)
+                }
+
+                if (clickedButton.action === "move") {
+                    this.goToRoom(clickedButton.target)
+                } else if (clickedButton.action === "reset") {
+                    this.reset()
+                    openMain()
+                }
+
+                this.updateUI()
+            }
+
+            const isBackBtn = clickedButton.text.toLowerCase().includes("назад")
+
+            //Если игра на высоком уровне сложности и нажата кнопка, кроме кнопок ведущих назад, то активируется викторина из quiz.js
+            if (this.gameStore.currentDifficulty === "nikita" && clickedButton.action !== "reset" && !isBackBtn) {
+                this.quiz.showQuiz(
+                    () => {
+                        pushToLog("Правильный ответ! Никита подтверждает ваши знания DOM.", "system")
+                        executeAction()
+                        //правильный ответ и переход в следующую локацию или успешное действие на текущей лоакации
+                    },
+                    () => {
+                        pushToLog("Неверно! Вы забыли базу DOM, ловушка наносит колоссальный урон (-50 HP).", "damage")
+                        this.player.modifyHp(-50)
+                        this.updateUI()
+                        //неправильный ответ и урон здоровью и обновление пользовательского интерфейса
+                    }
+                )
+            } else {
+                executeAction()
+                //переход в другую локацию на среднем уровне сложности
+            }
+        })
+    }
+}

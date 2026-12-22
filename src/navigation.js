@@ -1,16 +1,30 @@
-export const initNavigation = (gameStore, resetGame, updateUI, goToRoom, pushToLog, bgMusic) => {
-    const landingPage = document.getElementById("landing-page")
-    const gamePage = document.getElementById("game-page")
+import { pushToLog } from './logger.js'
+import { bgMusic } from './audio.js'
+
+const landingPage = document.getElementById("landing-page")
+const gamePage = document.getElementById("game-page")
+const navMainBtn = document.getElementById("nav-main-btn")
+const navPlayBtn = document.getElementById("nav-play-btn")
+const navAboutBtn = document.getElementById("nav-about-btn")
+
+export const openMain = () => {
+    gamePage.classList.add("hidden")
+    landingPage.classList.remove("hidden")
+    navPlayBtn.classList.remove("active")
+    navMainBtn.classList.add("active")
+    if (navAboutBtn) navAboutBtn.classList.remove("active")
+}
+
+export const initNavigation = (gameStore, resetGame, updateUI, goToRoom) => {
     const guideModal = document.getElementById("guide-modal")
     const aboutModal = document.getElementById("about-modal")
+    const kishModal = document.getElementById("kish-modal")
 
-    const navMainBtn = document.getElementById("nav-main-btn")
     const navGuideBtn = document.getElementById("nav-guide-btn")
-    const navAboutBtn = document.getElementById("nav-about-btn")
-    const navPlayBtn = document.getElementById("nav-play-btn")
     const heroStartBtn = document.getElementById("hero-start-btn")
     const closeGuideBtn = document.getElementById("close-guide-btn")
     const closeAboutBtn = document.getElementById("close-about-btn")
+    const closeKishBtn = document.getElementById("close-kish-btn")
     
     const diffButtons = document.querySelectorAll(".diff-btn")
     const diffIndicator = document.getElementById("difficulty-indicator")
@@ -37,41 +51,24 @@ export const initNavigation = (gameStore, resetGame, updateUI, goToRoom, pushToL
         if (navAboutBtn) navAboutBtn.classList.remove("active")
         navPlayBtn.classList.add("active")
         
+        resetGame()
+
         if (gameStore.currentDifficulty === "normal") {
             diffIndicator.textContent = "Сложность: Нормальная"
-            resetGame()
         }
         
         if (gameStore.currentDifficulty === "nikita") {
             diffIndicator.textContent = "Сложность: Я — Никита"
-            resetGame()
             
             pushToLog("Запуск протокола 'Я — Никита'...", "system")
             pushToLog("Сканирование структуры страниц колледжа...", "system")
             pushToLog("И заставлял страдать... Ловушки активированы!", "damage")
             pushToLog("ПОДКЛЮЧЕН МОДУЛЬ 'ПРОКЛЯТЫЙ СТАРЫЙ DOM' v19.80", "damage")
 
-            const kishModal = document.getElementById("kish-modal")
-            const closeKishBtn = document.getElementById("close-kish-btn")
-
             if (kishModal) {
                 kishModal.classList.remove("hidden")
             }
-
-            if (closeKishBtn && kishModal) {
-                closeKishBtn.addEventListener("click", () => {
-                    kishModal.classList.add("hidden")
-                })
-            }
         }
-    }
-
-    const openMain = () => {
-        gamePage.classList.add("hidden")
-        landingPage.classList.remove("hidden")
-        navPlayBtn.classList.remove("active")
-        navMainBtn.classList.add("active")
-        if (navAboutBtn) navAboutBtn.classList.remove("active")
     }
 
     if (heroStartBtn) heroStartBtn.addEventListener("click", openGame)
@@ -92,9 +89,14 @@ export const initNavigation = (gameStore, resetGame, updateUI, goToRoom, pushToL
         closeAboutBtn.addEventListener("click", () => aboutModal.classList.add("hidden"))
     }
 
+    if (closeKishBtn && kishModal) {
+        closeKishBtn.addEventListener("click", () => kishModal.classList.add("hidden"))
+    }
+
     window.addEventListener("click", (e) => {
         if (e.target === guideModal) guideModal.classList.add("hidden")
         if (e.target === aboutModal) aboutModal.classList.add("hidden")
+        if (e.target === kishModal) kishModal.classList.add("hidden")
     })
 
     updateUI()
