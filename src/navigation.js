@@ -19,8 +19,10 @@ export const initNavigation = (gameStore, resetGame, updateUI, goToRoom) => {
     const guideModal = document.getElementById("guide-modal")
     const aboutModal = document.getElementById("about-modal")
     const kishModal = document.getElementById("kish-modal")
+    const creditsOverlay = document.getElementById("credits-overlay")
 
     const navGuideBtn = document.getElementById("nav-guide-btn")
+    const navCreditsBtn = document.getElementById("nav-credits-btn")
     const heroStartBtn = document.getElementById("hero-start-btn")
     const closeGuideBtn = document.getElementById("close-guide-btn")
     const closeAboutBtn = document.getElementById("close-about-btn")
@@ -28,6 +30,9 @@ export const initNavigation = (gameStore, resetGame, updateUI, goToRoom) => {
     
     const diffButtons = document.querySelectorAll(".diff-btn")
     const diffIndicator = document.getElementById("difficulty-indicator")
+
+    const header = document.querySelector("header")
+    const footer = document.querySelector("footer")
 
     diffButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -91,6 +96,37 @@ export const initNavigation = (gameStore, resetGame, updateUI, goToRoom) => {
 
     if (closeKishBtn && kishModal) {
         closeKishBtn.addEventListener("click", () => kishModal.classList.add("hidden"))
+    }
+
+    // Открытие титров:
+    if (navCreditsBtn && creditsOverlay) {
+        navCreditsBtn.addEventListener("click", () => {
+            const crawl = creditsOverlay.querySelector(".credits-crawl")
+            if (crawl) {
+                crawl.style.animation = "none"
+                crawl.offsetHeight
+                crawl.style.animation = ""
+            }
+        
+            // Прячем интерфейс главного экрана, оставляя только фон
+            if (landingPage) landingPage.classList.add("hidden")
+            if (header) header.classList.add("hidden")
+            if (footer) footer.classList.add("hidden")
+        
+            creditsOverlay.classList.remove("hidden")
+        })
+    }
+
+    // Закрытие титров по клику в любое место:
+    if (creditsOverlay) {
+        creditsOverlay.addEventListener("click", () => {
+            creditsOverlay.classList.add("hidden")
+        
+            // Возвращаем главный экран и меню обратно
+            if (landingPage) landingPage.classList.remove("hidden")
+            if (header) header.classList.remove("hidden")
+            if (footer) footer.classList.remove("hidden")
+        })
     }
 
     window.addEventListener("click", (e) => {
