@@ -86,15 +86,28 @@ export class Game {
             const clickedButton = currentRoomData.buttons[btnIndex]
 
             const executeAction = () => {
-                if (clickedButton.hpEffect) this.player.modifyHp(clickedButton.hpEffect)
-                if (clickedButton.mpEffect) this.player.modifyMp(clickedButton.mpEffect)
-                
                 let rewarded = false
-                if (typeof clickedButton.goldReward === 'number' && clickedButton.lootId) {
+
+                if (clickedButton.action === "loot" && clickedButton.lootId) {
                     if (this.lootTracker.collect(clickedButton.lootId)) {
-                        this.player.modifyGold(clickedButton.goldReward)
                         rewarded = true
-                     }
+                        if (typeof clickedButton.goldReward === 'number') {
+                            this.player.modifyGold(clickedButton.goldReward)
+                        }
+                        if (clickedButton.potionReward) {
+                            this.inventory.addPotion(clickedButton.potionReward, 1)
+                            updateInventoryUI(this.inventory)
+                        }
+                        if (clickedButton.equipReward) {
+                            this.inventory.equip(clickedButton.equipReward.slot, clickedButton.equipReward.name)
+                            updateInventoryUI(this.inventory)
+                        }
+                        if (clickedButton.hpEffect) this.player.modifyHp(clickedButton.hpEffect)
+                        if (clickedButton.mpEffect) this.player.modifyMp(clickedButton.mpEffect)
+                    }
+                } else {
+                    if (clickedButton.hpEffect) this.player.modifyHp(clickedButton.hpEffect)
+                    if (clickedButton.mpEffect) this.player.modifyMp(clickedButton.mpEffect)
                 }
 
                 let logType = "normal"

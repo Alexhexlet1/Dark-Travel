@@ -56,9 +56,22 @@ export class Backpack {
         return false
     }
 
+    addPotion(type, amount = 1) {
+        this[type] += amount
+    }
+
+    equip(slot, itemName) {
+        this.equipment[slot] = itemName
+    }
+
     reset() {
         this.hpPotions = 2
         this.mpPotions = 1
+        this.equipment = {
+            weapon: "⚔️ Ржавый меч",
+            armor: "🛡️ Обноски",
+            amulet: null
+        }
     }
 }
 

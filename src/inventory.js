@@ -6,6 +6,23 @@ const potionMpBtn = document.getElementById('potion-mp')
 export const updateInventoryUI = (inventory) => {
     if (potionHpBtn) potionHpBtn.textContent = `🧪 Зелье ОЗ (${inventory.hpPotions})`
     if (potionMpBtn) potionMpBtn.textContent = `🧪 Зелье ОМ (${inventory.mpPotions})`
+
+    const slotWeapon = document.getElementById('slot-weapon')
+    const slotArmor = document.getElementById('slot-armor')
+    const slotAmulet = document.getElementById('slot-amulet')
+
+    if (slotWeapon) slotWeapon.textContent = inventory.equipment.weapon
+    if (slotArmor) slotArmor.textContent = inventory.equipment.armor
+    
+    if (slotAmulet) {
+        if (inventory.equipment.amulet) {
+            slotAmulet.textContent = inventory.equipment.amulet
+            slotAmulet.classList.remove('empty')
+        } else {
+            slotAmulet.textContent = "📿 Нет амулета"
+            slotAmulet.classList.add('empty')
+        }
+    }
 }
 
 export const initInventory = (player, inventory, updateUI) => {
