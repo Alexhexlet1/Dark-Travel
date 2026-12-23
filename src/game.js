@@ -59,6 +59,8 @@ export class Game {
         // Если игрок только что попал в комнату победы над боссом — запоминаем это
         if (roomKey === "cryptWin") this.lootTracker.collect("crypt_boss")
         if (roomKey === "towerWin") this.lootTracker.collect("tower_boss")
+        if (roomKey === "vineWin") this.lootTracker.collect("vine_boss")
+
 
         this.player.currentRoom = roomKey
         this.storyText.textContent = room.text
@@ -95,9 +97,28 @@ export class Game {
             const currentRoomData = dungeonMap[this.player.currentRoom]
             const clickedButton = currentRoomData.buttons[btnIndex]
 
+            // Проверка на закрытую дверь (требуется ключ в инвентаре)
             if (clickedButton.requiredKey && !this.inventory.keys[clickedButton.requiredKey]) {
                 pushToLog(clickedButton.lockedLog || "Дверь заперта. Нужен подходящий ключ.", "damage")
                 return
+            }
+
+            // Проверка на нехватку маны (если кнопка тратит ману)
+            if (clickedButton.mpEffect && clickedButton.mpEffect < 0) {
+                const manaCost = Math.abs(clickedButton.mpEffect)
+                if (this.player.mp < manaCost) {
+                    pushToLog(`Недостаточно маны! Требуется ${manaCost} MP (у вас ${this.player.mp} MP).`, "damage")
+                    return
+                }
+            }
+
+            // Проверка на требование предмета в экипировке (например, Амулета)
+            if (clickedButton.requiredEquip) {
+                const { slot, name, lockedLog } = clickedButton.requiredEquip
+                if (this.inventory.equipment[slot] !== name) {
+                    pushToLog(lockedLog || `Для этого действия требуется: ${name}.`, "damage")
+                    return
+                }
             }
 
             const executeAction = () => {
@@ -144,6 +165,16 @@ export class Game {
                 } else if (clickedButton.action === "reset") {
                     this.reset()
                     openMain()
+                }
+
+                if (clickedButton.action === "move") {
+                    this.goToRoom(clickedButton.target)
+                } else if (clickedButton.action === "reset") {
+                    this.reset()
+                    openMain()
+                } else if (clickedButton.action === "chapter_end") {
+                    const chapterModal = document.getElementById("chapter-modal")
+                    if (chapterModal) chapterModal.classList.remove("hidden")
                 }
 
                 this.updateUI()

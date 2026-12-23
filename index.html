@@ -101,6 +101,18 @@
         </div>
     </div>
 
+    <!-- МОДАЛЬНОЕ ОКНО "ГЛАВА ЗАВЕРШЕНА" -->
+    <div id="chapter-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="text-align: center;">
+            <h2 style="color: #d4af37;">🏆 ГЛАВА I ЗАВЕРШЕНА!</h2>
+            <div class="modal-text-content">
+                <p>Вы разгадали тайну Трех Дверей, пробудили силу древнего артефакта и добрались до границы Неизведанного Коридора!</p>
+                <p style="color: #a88b68; font-style: italic; margin-top: 15px;">Продолжение истории (Глава II) находится в разработке. Темный Шут уже готовит для вас новые испытания...</p>
+            </div>
+            <button id="close-chapter-btn" class="btn" style="margin-top: 20px; width: 100%;">Отлично! (Вернуться в игру)</button>
+        </div>
+    </div>
+
     <!-- СТРАНИЦА 1: ГЛАВНЫЙ ЭКРАН (ЛЕНДИНГ) -->
     <main id="landing-page" class="main-landing">
         <section class="hero-section">
@@ -112,7 +124,7 @@
                 <div class="diff-buttons-group" style="display: flex; gap: 10px; justify-content: center;">
                     <button class="btn diff-btn" data-diff="easy">Легкий</button>
                     <button class="btn diff-btn active" data-diff="normal">Нормальный</button>
-                    <button class="btn diff-btn" data-diff="nikita">Я — Никита</button>
+                    <button class="btn diff-btn" data-diff="nikita">Я — Никита (Сложный)</button>
                 </div>
             </div>
 

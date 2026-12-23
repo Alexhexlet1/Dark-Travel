@@ -28,6 +28,13 @@ export const initNavigation = (gameStore, resetGame, updateUI, goToRoom) => {
     const closeGuideBtn = document.getElementById("close-guide-btn")
     const closeAboutBtn = document.getElementById("close-about-btn")
     const closeKishBtn = document.getElementById("close-kish-btn")
+
+    const chapterModal = document.getElementById("chapter-modal")
+    const closeChapterBtn = document.getElementById("close-chapter-btn")
+
+    if (closeChapterBtn && chapterModal) {
+        closeChapterBtn.addEventListener("click", () => chapterModal.classList.add("hidden"))
+    }
     
     const diffButtons = document.querySelectorAll(".diff-btn")
     const diffIndicator = document.getElementById("difficulty-indicator")
@@ -135,6 +142,7 @@ export const initNavigation = (gameStore, resetGame, updateUI, goToRoom) => {
         if (e.target === guideModal) guideModal.classList.add("hidden")
         if (e.target === aboutModal) aboutModal.classList.add("hidden")
         if (e.target === kishModal) kishModal.classList.add("hidden")
+        if (e.target === chapterModal) chapterModal.classList.add("hidden")
     })
 
     updateUI()

@@ -9,6 +9,12 @@ export const pushToLog = (message, type = "normal") => {
     
     row.textContent = `[${new Date().toLocaleTimeString()}] ${message}`
     logContainer.appendChild(row)
+
+    // Ограничиваем историю 50 последними сообщениями
+    while (logContainer.children.length > 50) {
+        logContainer.firstElementChild.remove()
+    }
+
     logContainer.scrollTop = logContainer.scrollHeight
 }
 
