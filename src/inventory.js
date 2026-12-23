@@ -23,6 +23,23 @@ export const updateInventoryUI = (inventory) => {
             slotAmulet.classList.add('empty')
         }
     }
+
+    const keySlots = {
+        crypt: { el: document.getElementById('key-crypt'), label: "🪦 Ключ от кладбища" },
+        blood: { el: document.getElementById('key-blood'), label: "🩸 Кровавый ключ" },
+        vine: { el: document.getElementById('key-vine'), label: "🍷 Ключ от винодельни" }
+    }
+
+    Object.entries(keySlots).forEach(([keyType, data]) => {
+        if (!data.el) return
+        if (inventory.keys[keyType]) {
+            data.el.textContent = data.label
+            data.el.classList.remove('empty')
+        } else {
+            data.el.textContent = "🗝️ Нет ключа"
+            data.el.classList.add('empty')
+        }
+    })
 }
 
 export const initInventory = (player, inventory, updateUI) => {

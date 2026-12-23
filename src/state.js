@@ -64,6 +64,10 @@ export class Backpack {
         this.equipment[slot] = itemName
     }
 
+    addKey(keyType) {
+        this.keys[keyType] = true
+    }
+
     reset() {
         this.hpPotions = 2
         this.mpPotions = 1
@@ -71,6 +75,11 @@ export class Backpack {
             weapon: "⚔️ Ржавый меч",
             armor: "🛡️ Обноски",
             amulet: null
+        }
+        this.keys = {
+            crypt: false,
+            blood: false,
+            vine: false
         }
     }
 }

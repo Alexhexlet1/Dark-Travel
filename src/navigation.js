@@ -6,6 +6,7 @@ const gamePage = document.getElementById("game-page")
 const navMainBtn = document.getElementById("nav-main-btn")
 const navPlayBtn = document.getElementById("nav-play-btn")
 const navAboutBtn = document.getElementById("nav-about-btn")
+const navCreditsBtn = document.getElementById("nav-credits-btn")
 
 export const openMain = () => {
     gamePage.classList.add("hidden")
@@ -13,6 +14,7 @@ export const openMain = () => {
     navPlayBtn.classList.remove("active")
     navMainBtn.classList.add("active")
     if (navAboutBtn) navAboutBtn.classList.remove("active")
+    if (navCreditsBtn) navCreditsBtn.classList.remove("hidden")
 }
 
 export const initNavigation = (gameStore, resetGame, updateUI, goToRoom) => {
@@ -22,7 +24,6 @@ export const initNavigation = (gameStore, resetGame, updateUI, goToRoom) => {
     const creditsOverlay = document.getElementById("credits-overlay")
 
     const navGuideBtn = document.getElementById("nav-guide-btn")
-    const navCreditsBtn = document.getElementById("nav-credits-btn")
     const heroStartBtn = document.getElementById("hero-start-btn")
     const closeGuideBtn = document.getElementById("close-guide-btn")
     const closeAboutBtn = document.getElementById("close-about-btn")
@@ -54,6 +55,7 @@ export const initNavigation = (gameStore, resetGame, updateUI, goToRoom) => {
         gamePage.classList.remove("hidden")
         navMainBtn.classList.remove("active")
         if (navAboutBtn) navAboutBtn.classList.remove("active")
+        if (navCreditsBtn) navCreditsBtn.classList.add("hidden")
         navPlayBtn.classList.add("active")
         
         resetGame()

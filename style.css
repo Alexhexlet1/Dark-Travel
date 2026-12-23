@@ -156,7 +156,7 @@ body {
 
 .game-container {
     display: grid;
-    grid-template-columns: 250px 1fr 290px;
+    grid-template-columns: 360px 1fr 290px;
     grid-template-rows: 80px 350px 240px;
     grid-template-areas: 
         "hud hud hud"
@@ -170,7 +170,42 @@ body {
 }
 
 .hud-panel { grid-area: hud; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; border-bottom: 2px solid #3d2b1d; background: #120b08; box-shadow: inset 0 -5px 15px rgba(0,0,0,0.5); }
-.inventory-panel { grid-area: inventory; padding: 20px 15px; border-right: 2px solid #3d2b1d; background: #170f0c; display: flex; flex-direction: column; gap: 12px; box-shadow: inset -5px 0 15px rgba(0,0,0,0.3); }
+.inventory-panel {
+    grid-area: inventory;
+    padding: 12px;
+    border-right: 2px solid #3d2b1d;
+    background: #170f0c;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: inset -5px 0 15px rgba(0,0,0,0.3);
+}
+
+.inventory-panel .panel-title {
+    margin: 0 0 6px;
+    font-size: 13px;
+}
+
+/* Экипировка сверху в 3 компактных слота в ряд */
+.equipment-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+/* Нижняя часть делится пополам: слева Сумка, справа Ключи */
+.bag-and-keys {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.bag-slots,
+.keys-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
 .screen-panel { grid-area: screen; border-bottom: 2px solid #3d2b1d; position: relative; background: #050403; display: flex; justify-content: center; }
 .log-panel { grid-area: log; padding: 15px; border-right: 2px solid #3d2b1d; background: #120b08; display: flex; flex-direction: column; }
 .story-panel { grid-area: story; padding: 25px; border-right: 2px solid #3d2b1d; background: #241a15; overflow-y: auto; box-shadow: inset 0 0 20px rgba(0,0,0,0.4); }

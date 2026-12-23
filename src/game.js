@@ -48,9 +48,19 @@ export class Game {
     }
 
     goToRoom(roomKey) {
-        this.player.currentRoom = roomKey
-        const room = dungeonMap[roomKey]
+        let room = dungeonMap[roomKey]
 
+        // Если в комнате есть босс и он уже повержен — сразу показываем комнату после боя
+        if (room.bossId && this.lootTracker.collected.includes(room.bossId)) {
+            roomKey = room.clearedTarget
+            room = dungeonMap[roomKey]
+        }
+
+        // Если игрок только что попал в комнату победы над боссом — запоминаем это
+        if (roomKey === "cryptWin") this.lootTracker.collect("crypt_boss")
+        if (roomKey === "towerWin") this.lootTracker.collect("tower_boss")
+
+        this.player.currentRoom = roomKey
         this.storyText.textContent = room.text
         this.locationImg.src = room.img
 
@@ -85,6 +95,11 @@ export class Game {
             const currentRoomData = dungeonMap[this.player.currentRoom]
             const clickedButton = currentRoomData.buttons[btnIndex]
 
+            if (clickedButton.requiredKey && !this.inventory.keys[clickedButton.requiredKey]) {
+                pushToLog(clickedButton.lockedLog || "Дверь заперта. Нужен подходящий ключ.", "damage")
+                return
+            }
+
             const executeAction = () => {
                 let rewarded = false
 
@@ -100,6 +115,10 @@ export class Game {
                         }
                         if (clickedButton.equipReward) {
                             this.inventory.equip(clickedButton.equipReward.slot, clickedButton.equipReward.name)
+                            updateInventoryUI(this.inventory)
+                        }
+                        if (clickedButton.keyReward) {
+                            this.inventory.addKey(clickedButton.keyReward)
                             updateInventoryUI(this.inventory)
                         }
                         if (clickedButton.hpEffect) this.player.modifyHp(clickedButton.hpEffect)
