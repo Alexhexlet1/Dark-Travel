@@ -507,3 +507,15 @@ body {
         transform: translateY(calc(-100% - 100vh));
     }
 }
+
+body {
+    cursor: url('./img/skeleton-cursor2.cur'), auto;
+}
+
+button,
+.btn,
+.item-btn,
+.nav-link,
+a {
+    cursor: url('./img/skeleton-cursor2.cur'), pointer;
+}
