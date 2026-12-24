@@ -519,3 +519,148 @@ button,
 a {
     cursor: url('./img/skeleton-cursor2.cur'), pointer;
 }
+
+/* === АНИМАЦИЯ ПОЛУЧЕНИЯ УРОНА === */
+@keyframes damageShake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-8px, 4px); }
+    30% { transform: translate(8px, -4px); }
+    45% { transform: translate(-6px, -3px); }
+    60% { transform: translate(6px, 3px); }
+    75% { transform: translate(-3px, 1px); }
+}
+
+.game-container.damage-flash {
+    animation: damageShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    box-shadow: 0 0 50px rgba(200, 0, 0, 0.85), inset 0 0 90px rgba(220, 20, 20, 0.75) !important;
+    border-color: #a81c1c !important;
+}
+
+/* === АНИМАЦИЯ ПРИМЕНЕНИЯ МАГИИ === */
+@keyframes magicPulse {
+    0% {
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.95), inset 0 0 60px rgba(11, 7, 5, 0.9);
+    }
+    40% {
+        box-shadow: 0 0 60px rgba(80, 140, 255, 0.9), inset 0 0 110px rgba(110, 60, 255, 0.75);
+        border-color: #6a8cff;
+    }
+    100% {
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.95), inset 0 0 60px rgba(11, 7, 5, 0.9);
+    }
+}
+
+.game-container.magic-flash {
+    animation: magicPulse 0.65s ease-out both;
+}
+
+/* === ВСПЛЫВАЮЩИЕ ЦИФРЫ (УРОН, ЛЕЧЕНИЕ, МАНА, ЗОЛОТО) === */
+@keyframes floatUpFade {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 10px) scale(0.8);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -10px) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -65px) scale(0.95);
+    }
+}
+
+.floating-stat {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 26px;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 50;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.8);
+    animation: floatUpFade 1.2s ease-out forwards;
+}
+
+.floating-stat.damage { color: #ff3b3b; }
+.floating-stat.heal   { color: #4cd964; }
+.floating-stat.mana   { color: #5ac8fa; }
+.floating-stat.gold   { color: #ffd700; }
+
+/* === ЭФФЕКТ ПРОЯВЛЕНИЯ ТЕКСТА ИЗ ТУМАНА === */
+@keyframes textFromMist {
+    0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+.story-mist-appear {
+    animation: textFromMist 0.7s ease-out forwards;
+}
+
+/* === ПОДСВЕТКА КЛЮЧЕВЫХ СЛОВ В ТЕКСТЕ === */
+.kw-danger {
+    color: #e04f4f;
+    text-shadow: 0 0 8px rgba(224, 79, 79, 0.4);
+    font-weight: 600;
+}
+
+.kw-gold {
+    color: #e6c15c;
+    text-shadow: 0 0 8px rgba(230, 193, 92, 0.35);
+    font-weight: 600;
+}
+
+.kw-magic {
+    color: #6ab0f3;
+    text-shadow: 0 0 8px rgba(106, 176, 243, 0.4);
+    font-weight: 600;
+}
+
+/* === ЖИВОЙ СВЕТ ФАКЕЛОВ И ПЛАВНАЯ СМЕНА КАРТИНОК === */
+@keyframes torchFlicker {
+    0%, 100% {
+        filter: brightness(0.95) contrast(1.04) sepia(0.08);
+    }
+    25% {
+        filter: brightness(1.04) contrast(1.06) sepia(0.14);
+    }
+    50% {
+        filter: brightness(0.91) contrast(1.03) sepia(0.05);
+    }
+    75% {
+        filter: brightness(1.06) contrast(1.07) sepia(0.16);
+    }
+}
+
+@keyframes roomFadeIn {
+    0% {
+        opacity: 0.15;
+        transform: scale(1.03);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#location-img {
+    animation: torchFlicker 4.5s infinite ease-in-out;
+    transition: opacity 0.3s ease;
+}
+
+#location-img.room-fade-in {
+    animation: roomFadeIn 0.55s ease-out, torchFlicker 4.5s infinite ease-in-out;
+}
+
+.screen-panel {
+    overflow: hidden;
+}

@@ -5,6 +5,8 @@ import { pushToLog, clearLog } from './logger.js'
 import { gameOver } from './gameover.js'
 import { Hero, Backpack, GameConfig, LootTracker } from './state.js'
 import { initNavigation, openMain } from './navigation.js'
+import { renderStoryText, playActionEffect, showFloatingNumbers, changeRoomImage } from './effects.js'
+import { SFX } from './sfx.js'
 
 export class Game {
     constructor() {
@@ -14,7 +16,8 @@ export class Game {
         this.locationImg = document.getElementById('location-img')
         this.storyText = document.getElementById('story-text')
         this.actionButtons = document.getElementById('action-buttons')
-
+        this.gameContainer = document.querySelector('.game-container') //эффекты
+       
         this.player = new Hero() //создает объект состояния игрока: здоровье, мана, золото
         this.inventory = new Backpack() //создает объект инвентаря: алхимические ингридиенты и т.д.
         this.gameStore = new GameConfig() //устаналивает нормальный режим сложности и есть метод для изменения сложности в файле state.js
@@ -63,8 +66,11 @@ export class Game {
 
 
         this.player.currentRoom = roomKey
-        this.storyText.textContent = room.text
-        this.locationImg.src = room.img
+        renderStoryText(this.storyText, room.text) //печать текста
+        changeRoomImage(this.locationImg, room.img)
+
+        SFX.enemyAppear(roomKey)
+        SFX.enemyDeath(roomKey)
 
         this.actionButtons.innerHTML = ""
 
@@ -119,6 +125,35 @@ export class Game {
                     pushToLog(lockedLog || `Для этого действия требуется: ${name}.`, "damage")
                     return
                 }
+
+            // Проверка на закрытую дверь
+            if (clickedButton.requiredKey && !this.inventory.keys[clickedButton.requiredKey]) {
+                SFX.locked()
+                pushToLog(clickedButton.lockedLog || "Дверь заперта. Нужен подходящий ключ.", "damage")
+                return
+            }
+
+            // Проверка на нехватку маны
+            if (clickedButton.mpEffect && clickedButton.mpEffect < 0) {
+                const manaCost = Math.abs(clickedButton.mpEffect)
+                if (this.player.mp < manaCost) {
+                    SFX.locked()
+                    pushToLog(`Недостаточно маны! Требуется ${manaCost} MP (у вас ${this.player.mp} MP).`, "damage")
+                    return
+                }
+            }
+
+            // Проверка на требование экипировки
+            if (clickedButton.requiredEquip) {
+                const { slot, name, lockedLog } = clickedButton.requiredEquip
+                if (this.inventory.equipment[slot] !== name) {
+                    SFX.locked()
+                    pushToLog(lockedLog || `Для этого действия требуется: ${name}.`, "damage")
+                     return
+                }
+            }
+
+            SFX.click()
             }
 
             const executeAction = () => {
@@ -150,6 +185,27 @@ export class Game {
                     if (clickedButton.mpEffect) this.player.modifyMp(clickedButton.mpEffect)
                 }
 
+                //вызов эффектов
+                playActionEffect(this.gameContainer, clickedButton.hpEffect, clickedButton.mpEffect)
+
+                if (clickedButton.requiredKey) SFX.unlock()
+                if (clickedButton.hpEffect && clickedButton.hpEffect < 0) SFX.damage()
+                if (clickedButton.mpEffect && clickedButton.mpEffect < 0) SFX.magic()
+
+                if (rewarded) {
+                    if (clickedButton.keyReward) SFX.key()
+                    else if (clickedButton.goldReward) SFX.coin()
+                     else if (clickedButton.potionReward || clickedButton.equipReward) SFX.item()
+                }
+
+                if (clickedButton.action !== "loot" || rewarded) {
+                    showFloatingNumbers(this.locationImg.parentElement, {
+                        hpEffect: clickedButton.hpEffect,
+                        mpEffect: clickedButton.mpEffect,
+                        goldReward: rewarded ? clickedButton.goldReward : 0
+                    })
+                }
+
                 let logType = "normal"
                 if (clickedButton.hpEffect && clickedButton.hpEffect < 0) logType = "damage"
                 if (rewarded) logType = "system"
@@ -165,13 +221,6 @@ export class Game {
                 } else if (clickedButton.action === "reset") {
                     this.reset()
                     openMain()
-                }
-
-                if (clickedButton.action === "move") {
-                    this.goToRoom(clickedButton.target)
-                } else if (clickedButton.action === "reset") {
-                    this.reset()
-                    openMain()
                 } else if (clickedButton.action === "chapter_end") {
                     const chapterModal = document.getElementById("chapter-modal")
                     if (chapterModal) chapterModal.classList.remove("hidden")
@@ -179,6 +228,7 @@ export class Game {
 
                 this.updateUI()
             }
+
 
             const isBackBtn = clickedButton.text.toLowerCase().includes("назад")
 

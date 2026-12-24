@@ -1,4 +1,5 @@
 import { pushToLog } from './logger.js'
+import { SFX } from './sfx.js'
 
 const potionHpBtn = document.getElementById('potion-hp')
 const potionMpBtn = document.getElementById('potion-mp')
@@ -50,15 +51,18 @@ export const initInventory = (player, inventory, updateUI) => {
 
         btn.addEventListener('click', () => {
             if (player[statKey] === 100) {
+                SFX.locked()
                 pushToLog(fullMsg, "system")
                 return
             }
             if (inventory.usePotion(potionKey)) {
+                SFX.potion() // <-- бульканье зелья при успешном использовании
                 modifyStat(30)
                 btn.textContent = `🧪 ${label} (${inventory[potionKey]})`
                 pushToLog(useMsg, "system")
                 updateUI()
             } else {
+                SFX.locked()
                 pushToLog(emptyMsg, "damage")
             }
         })
