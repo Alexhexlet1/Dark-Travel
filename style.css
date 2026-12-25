@@ -664,3 +664,268 @@ a {
 .screen-panel {
     overflow: hidden;
 }
+
+/* === ЛЕТЯЩИЕ УГОЛЬКИ / ИСКРЫ === */
+.torch-ember {
+    position: absolute;
+    bottom: -6px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffae42;
+    box-shadow: 0 0 6px 2px rgba(255, 120, 20, 0.85);
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    animation: emberRise linear infinite;
+}
+
+.torch-ember.jester-ember {
+    background: #d580ff;
+    box-shadow: 0 0 6px 2px rgba(175, 65, 255, 0.85);
+}
+
+@keyframes emberRise {
+    0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    15%  { opacity: 0.95; }
+    60%  { transform: translateY(-110px) translateX(12px) scale(0.8); opacity: 0.7; }
+    100% { transform: translateY(-210px) translateX(-8px) scale(0.2); opacity: 0; }
+}
+
+/* =========================================================
+   МЕНЮ НА ДОСКАХ И ЦЕПЯХ В СТИЛЕ WARCRAFT III (ВЕРСИЯ 1)
+   ========================================================= */
+
+#landing-page.main-landing {
+    position: relative;
+    padding-top: 55px;
+    padding-bottom: 50px;
+    background: radial-gradient(circle at 50% 24%, rgba(255, 130, 30, 0.16) 0%, rgba(120, 45, 10, 0.06) 45%, transparent 72%);
+}
+
+/* --- 1. ВЕРХНЯЯ ВЫВЕСКА ЗАГОЛОВКА НА ЦЕПЯХ --- */
+#landing-page .hero-section {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto 38px auto;
+    padding: 32px 36px 36px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.22) 0px,
+            rgba(0, 0, 0, 0.22) 2px,
+            transparent 2px,
+            transparent 14px
+        ),
+        linear-gradient(180deg, #2d1f16 0%, #1c120c 55%, #140c08 100%);
+    border: 3px solid #594433;
+    border-radius: 6px;
+    box-shadow:
+        inset 0 0 0 2px #120b07,
+        inset 0 0 28px rgba(0, 0, 0, 0.85),
+        0 18px 36px rgba(0, 0, 0, 0.9),
+        0 0 45px rgba(255, 130, 30, 0.18);
+    transform-origin: top center;
+    animation: wc3DropSign 0.75s cubic-bezier(0.22, 1.25, 0.36, 1) both,
+               wc3Sway 6.5s ease-in-out 0.8s infinite alternate;
+}
+
+/* Две железные цепи от потолка экрана до главной вывески */
+#landing-page .hero-section::before,
+#landing-page .hero-section::after {
+    content: "";
+    position: absolute;
+    top: -62px;
+    width: 10px;
+    height: 62px;
+    background:
+        radial-gradient(ellipse at center, transparent 32%, #6e737b 36%, #2c2f35 68%, transparent 72%) 0 0 / 10px 16px repeat-y,
+        linear-gradient(90deg, #23262b, #858b94, #1e2024) center / 4px 100% no-repeat;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.85));
+    pointer-events: none;
+}
+
+#landing-page .hero-section::before { left: 14%; }
+#landing-page .hero-section::after  { right: 14%; }
+
+/* Тот самый жёлто-золотой заголовок с тёплым свечением */
+#landing-page .hero-title {
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #f3c66f;
+    text-shadow:
+        0 2px 0 #3a1f04,
+        0 4px 12px rgba(0, 0, 0, 0.95),
+        0 0 22px rgba(255, 150, 40, 0.45);
+    margin-bottom: 10px;
+}
+
+#landing-page .hero-subtitle {
+    color: #b99b7c;
+    text-shadow: 0 2px 4px #000;
+    margin-bottom: 24px;
+}
+
+/* --- 2. КНОПКИ СЛОЖНОСТИ --- */
+#landing-page .diff-btn {
+    background: linear-gradient(180deg, #32251c 0%, #1d140e 100%);
+    border: 2px solid #5c4632;
+    color: #cbb094;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 200, 140, 0.15),
+        0 4px 10px rgba(0, 0, 0, 0.75);
+    transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+#landing-page .diff-btn:hover {
+    transform: translateY(-2px);
+    border-color: #b88446;
+    color: #ffe3b8;
+    box-shadow: 0 0 14px rgba(255, 145, 40, 0.3), 0 6px 12px rgba(0, 0, 0, 0.85);
+}
+
+#landing-page .diff-btn.active {
+    background: linear-gradient(180deg, #5e3114 0%, #341808 100%);
+    border-color: #e29d48;
+    color: #ffdfa8;
+    box-shadow:
+        inset 0 0 12px rgba(255, 140, 30, 0.45),
+        0 0 18px rgba(255, 130, 25, 0.4);
+}
+
+/* --- 3. ГЛАВНАЯ КНОПКА «НАЧАТЬ ПРИКЛЮЧЕНИЕ» --- */
+#landing-page .hero-actions {
+    position: relative;
+    margin-top: 14px;
+}
+
+#landing-page .main-play-btn {
+    position: relative;
+    padding: 16px 42px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ffe4b5;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.18) 0px,
+            rgba(0, 0, 0, 0.18) 2px,
+            transparent 2px,
+            transparent 10px
+        ),
+        linear-gradient(180deg, #6b3413 0%, #3d1b08 55%, #291104 100%);
+    border: 2px solid #c9863c;
+    border-radius: 5px;
+    box-shadow:
+        inset 0 0 0 2px #1c0c03,
+        inset 0 0 18px rgba(255, 135, 30, 0.3),
+        0 10px 22px rgba(0, 0, 0, 0.85),
+        0 0 24px rgba(255, 125, 20, 0.28);
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#landing-page .main-play-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.12);
+    box-shadow:
+        inset 0 0 0 2px #1c0c03,
+        inset 0 0 24px rgba(255, 160, 50, 0.5),
+        0 12px 26px rgba(0, 0, 0, 0.9),
+        0 0 34px rgba(255, 145, 30, 0.55);
+}
+
+#landing-page .main-play-btn:active {
+    transform: translateY(3px) scale(0.99);
+}
+
+/* --- 4. НИЖНИЕ ТАБЛИЧКИ «О ПРОЕКТЕ» И «ОБ АВТОРЕ» --- */
+#landing-page .info-grid {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    gap: 28px;
+}
+
+#landing-page .info-card {
+    position: relative;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.2) 0px,
+            rgba(0, 0, 0, 0.2) 2px,
+            transparent 2px,
+            transparent 12px
+        ),
+        linear-gradient(180deg, #271b13 0%, #170f0a 100%);
+    border: 2px solid #523e2e;
+    border-radius: 5px;
+    box-shadow:
+        inset 0 0 0 2px #100906,
+        inset 0 0 20px rgba(0, 0, 0, 0.8),
+        0 14px 26px rgba(0, 0, 0, 0.85);
+    transform-origin: top center;
+    transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    animation: wc3DropCard 0.85s cubic-bezier(0.22, 1.25, 0.36, 1) 0.18s both;
+}
+
+#landing-page .info-card::before,
+#landing-page .info-card::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    width: 8px;
+    height: 40px;
+    background:
+        radial-gradient(ellipse at center, transparent 32%, #686d75 36%, #292c31 68%, transparent 72%) 0 0 / 8px 14px repeat-y,
+        linear-gradient(90deg, #202226, #7d838c, #1c1e22) center / 3px 100% no-repeat;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.85));
+    pointer-events: none;
+}
+
+#landing-page .info-card::before { left: 18%; }
+#landing-page .info-card::after  { right: 18%; }
+
+#landing-page .info-card:hover {
+    transform: rotate(-0.8deg) translateY(2px);
+    border-color: #8c6643;
+    box-shadow:
+        inset 0 0 0 2px #100906,
+        0 16px 30px rgba(0, 0, 0, 0.9),
+        0 0 22px rgba(255, 130, 25, 0.18);
+}
+
+#landing-page .info-card:nth-child(2):hover {
+    transform: rotate(0.8deg) translateY(2px);
+}
+
+#landing-page .info-card h3 {
+    color: #e6b667;
+    border-bottom: 1px solid rgba(201, 134, 60, 0.28);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px #000;
+}
+
+/* --- АНИМАЦИИ --- */
+@keyframes wc3DropSign {
+    0%   { opacity: 0; transform: translateY(-70px) rotate(-1.5deg); }
+    70%  { opacity: 1; transform: translateY(6px) rotate(0.6deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes wc3DropCard {
+    0%   { opacity: 0; transform: translateY(-50px) rotate(1.2deg); }
+    72%  { opacity: 1; transform: translateY(5px) rotate(-0.5deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes wc3Sway {
+    0%   { transform: rotate(-0.35deg); }
+    100% { transform: rotate(0.35deg); }
+}

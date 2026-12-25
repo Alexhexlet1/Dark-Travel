@@ -7,6 +7,7 @@ import { Hero, Backpack, GameConfig, LootTracker } from './state.js'
 import { initNavigation, openMain } from './navigation.js'
 import { renderStoryText, playActionEffect, showFloatingNumbers, changeRoomImage } from './effects.js'
 import { SFX } from './sfx.js'
+import { TorchLighting } from './lighting.js'
 
 export class Game {
     constructor() {
@@ -14,6 +15,7 @@ export class Game {
         this.mpBar = document.getElementById('mp-bar')
         this.goldVal = document.getElementById('gold-val')
         this.locationImg = document.getElementById('location-img')
+        this.lighting = new TorchLighting(this.locationImg)
         this.storyText = document.getElementById('story-text')
         this.actionButtons = document.getElementById('action-buttons')
         this.gameContainer = document.querySelector('.game-container') //эффекты
@@ -23,6 +25,12 @@ export class Game {
         this.gameStore = new GameConfig() //устаналивает нормальный режим сложности и есть метод для изменения сложности в файле state.js
         this.quiz = new QuizManager() //создаем объект викторины для высокого уровня сложности
         this.lootTracker = new LootTracker() //отслеживает собранный лут в локациях
+
+        const landing = document.getElementById('landing-page')
+        if (landing) {
+            new TorchLighting(landing.firstElementChild)
+        }
+
     }
 
     init() {
@@ -81,6 +89,8 @@ export class Game {
             button.dataset.index = index 
             this.actionButtons.appendChild(button)
         })
+
+        this.lighting.updateRoom(roomKey)
     }
 
     reset() {
