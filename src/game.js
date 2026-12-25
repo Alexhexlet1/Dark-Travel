@@ -95,7 +95,7 @@ export class Game {
         clearLog("Вы восстали из пепла и вошли в склеп...")
     }
 
-    bindEvents() {
+        bindEvents() {
         this.actionButtons.addEventListener('click', (event) => {
             if (!event.target.classList.contains('btn')) return
 
@@ -126,36 +126,9 @@ export class Game {
                     pushToLog(lockedLog || `Для этого действия требуется: ${name}.`, "damage")
                     return
                 }
-
-            // Проверка на закрытую дверь
-            if (clickedButton.requiredKey && !this.inventory.keys[clickedButton.requiredKey]) {
-                SFX.locked()
-                pushToLog(clickedButton.lockedLog || "Дверь заперта. Нужен подходящий ключ.", "damage")
-                return
-            }
-
-            // Проверка на нехватку маны
-            if (clickedButton.mpEffect && clickedButton.mpEffect < 0) {
-                const manaCost = Math.abs(clickedButton.mpEffect)
-                if (this.player.mp < manaCost) {
-                    SFX.locked()
-                    pushToLog(`Недостаточно маны! Требуется ${manaCost} MP (у вас ${this.player.mp} MP).`, "damage")
-                    return
-                }
-            }
-
-            // Проверка на требование экипировки
-            if (clickedButton.requiredEquip) {
-                const { slot, name, lockedLog } = clickedButton.requiredEquip
-                if (this.inventory.equipment[slot] !== name) {
-                    SFX.locked()
-                    pushToLog(lockedLog || `Для этого действия требуется: ${name}.`, "damage")
-                     return
-                }
             }
 
             SFX.click()
-            }
 
             const executeAction = () => {
                 let rewarded = false
@@ -186,11 +159,9 @@ export class Game {
                     if (clickedButton.mpEffect) this.player.modifyMp(clickedButton.mpEffect)
                 }
 
-                //вызов эффектов
                 // Собираем строгую очередь звуков, чтобы они не смешивались
                 const soundQueue = []
 
-                // 1. Сначала звук самого действия (открытие замка, удар или молния)
                 if (clickedButton.requiredKey) {
                     soundQueue.push({ fn: () => SFX.unlock(), wait: 400 })
                 }
@@ -201,12 +172,10 @@ export class Game {
                     soundQueue.push({ fn: () => SFX.magic(), wait: 650 })
                 }
 
-                // 2. Затем реакция цели: если переход в комнату победы — крик смерти босса
                 if (clickedButton.action === "move" && ["cryptWin", "towerWin", "vineWin"].includes(clickedButton.target)) {
                     soundQueue.push({ fn: () => SFX.enemyDeath(clickedButton.target), wait: 650 })
                 }
 
-                // 3. Затем полученные награды строго по очереди (с паузой 550 мс между вещами)
                 if (rewarded) {
                     if (clickedButton.keyReward) {
                         soundQueue.push({ fn: () => SFX.key(), wait: 550 })
@@ -223,7 +192,6 @@ export class Game {
                 }
 
                 SFX.sequence(soundQueue)
-
 
                 if (clickedButton.action !== "loot" || rewarded) {
                     showFloatingNumbers(this.locationImg.parentElement, {
@@ -256,28 +224,25 @@ export class Game {
                 this.updateUI()
             }
 
-
             const isBackBtn = clickedButton.text.toLowerCase().includes("назад")
 
-            //Если игра на высоком уровне сложности и нажата кнопка, кроме кнопок ведущих назад, то активируется викторина из quiz.js
             if (this.gameStore.currentDifficulty === "nikita" && clickedButton.action !== "reset" && !isBackBtn) {
                 this.quiz.showQuiz(
                     () => {
                         pushToLog("Правильный ответ! Никита подтверждает ваши знания DOM.", "system")
                         executeAction()
-                        //правильный ответ и переход в следующую локацию или успешное действие на текущей лоакации
                     },
                     () => {
+                        SFX.damage()
                         pushToLog("Неверно! Вы забыли базу DOM, ловушка наносит колоссальный урон (-50 HP).", "damage")
                         this.player.modifyHp(-50)
                         this.updateUI()
-                        //неправильный ответ и урон здоровью и обновление пользовательского интерфейса
                     }
                 )
             } else {
                 executeAction()
-                //переход в другую локацию на среднем уровне сложности
             }
         })
     }
+
 }

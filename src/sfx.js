@@ -57,7 +57,7 @@ const playTone = (freq, type, duration, delay = 0, vol = 0.15, slideTo = null) =
 export const SFX = {
     // Глухой металлический клик кнопки
     click() {
-        playTone(190, 'triangle', 0.06, 0, 0.1, 70)
+        playTone(190, 'triangle', 0.09, 0, 0.4, 70)
     },
 
     // Вариант 2: Россыпь монет по камню (Diablo / Darkest Dungeon)

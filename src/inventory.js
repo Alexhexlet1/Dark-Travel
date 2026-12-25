@@ -51,7 +51,6 @@ export const initInventory = (player, inventory, updateUI) => {
 
         btn.addEventListener('click', () => {
             if (player[statKey] === 100) {
-                SFX.locked()
                 pushToLog(fullMsg, "system")
                 return
             }
@@ -62,7 +61,6 @@ export const initInventory = (player, inventory, updateUI) => {
                 pushToLog(useMsg, "system")
                 updateUI()
             } else {
-                SFX.locked()
                 pushToLog(emptyMsg, "damage")
             }
         })
