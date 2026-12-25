@@ -1,14 +1,20 @@
 // Звуковой синтезатор на Web Audio API (заглушка до прихода композитора)
 let audioCtx = null
 
-const playFile = (path, vol = 0.6) => {
+// Кэш предзагруженных аудиофайлов
+const audioCache = {}
+
+const playSfx = (fileName, volume = 0.65) => {
     try {
-        const audio = new Audio(path)
-        audio.volume = vol
-        audio.play()
+        const fullPath = `./audio/sfx/${fileName}`
+        if (!audioCache[fullPath]) {
+            audioCache[fullPath] = new Audio(fullPath)
+        }
+        const sound = audioCache[fullPath].cloneNode()
+        sound.volume = volume
+        sound.play()
     } catch (e) {}
 }
-
 
 const getContext = () => {
     if (!audioCtx) {
@@ -127,18 +133,9 @@ export const SFX = {
         playTone(65, 'triangle', 0.30, 0.05, 0.18, 28)
     },
 
-    // Удар молнии (резкий электрический разряд + треск искр + раскат грома)
+    // Применение магии
     magic() {
-        // 1. Мгновенный высокочастотный пробой электрической дуги
-        playTone(2200, 'sawtooth', 0.14, 0, 0.18, 180)
-        playTone(1450, 'square', 0.18, 0.02, 0.12, 110)
-
-        // 2. Яркий треск электрических искр
-        playNoise(0.28, 0, 0.26, 2800)
-
-        // 3. Глухой раскат грома вдогонку за вспышкой
-        playNoise(0.65, 0.08, 0.30, 320)
-        playTone(85, 'sine', 0.55, 0.08, 0.25, 32)
+        playSfx('sfx_magic_cast.wav', 0.65)
     },
 
     // Зловещий смех монстров при встрече («Ха-ха-ха-ха!»)
@@ -173,15 +170,9 @@ export const SFX = {
     // Предсмертный крик и вопль монстров при поражении
     enemyDeath(winRoomKey) {
         if (winRoomKey === 'cryptWin') {
-            // Страж Склепа: хриплый вопль и рассыпающиеся кости
-            playTone(460, 'sawtooth', 0.55, 0, 0.18, 75)
-            playTone(310, 'square', 0.45, 0.04, 0.12, 55)
-            playNoise(0.4, 0.1, 0.15, 900)
+            playSfx('sfx_skeleton_death.wav', 0.7)
         } else if (winRoomKey === 'towerWin') {
-            // Нетопырь: пронзительный предсмертный визг, обрывающийся вниз
-            playTone(1750, 'sawtooth', 0.65, 0, 0.16, 180)
-            playTone(1320, 'sine', 0.6, 0.02, 0.14, 140)
-            playNoise(0.45, 0.05, 0.12, 1800)
+            playSfx('sfx_bat_death.wav', 0.7)
         } else if (winRoomKey === 'vineWin') {
             // Винный монстр: тяжелый рев агонии и треск лопнувшей бочки
             playTone(220, 'sawtooth', 0.7, 0, 0.24, 38)
