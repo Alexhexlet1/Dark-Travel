@@ -141,30 +141,18 @@ export const SFX = {
     // Зловещий смех монстров при встрече («Ха-ха-ха-ха!»)
     enemyAppear(roomKey) {
         if (roomKey === 'crypt') {
-            // Страж Склепа: сухой костяной хохот (4 нисходящих «слога»)
-            const laughs = [320, 280, 240, 190]
-            laughs.forEach((freq, i) => {
-                const delay = i * 0.14
-                playTone(freq, 'sawtooth', 0.11, delay, 0.14, freq * 0.72)
-                playTone(freq * 1.5, 'square', 0.08, delay, 0.06, freq * 1.1)
-            })
-        } else if (roomKey === 'tower') {
-            // Нетопырь: высокий визгливый смех в темноте
-            const laughs = [980, 880, 780, 660, 540]
-            laughs.forEach((freq, i) => {
-                const delay = i * 0.11
-                playTone(freq, 'sawtooth', 0.09, delay, 0.11, freq * 0.65)
-                playTone(freq * 1.8, 'sine', 0.08, delay, 0.06, freq * 1.2)
-            })
-        } else if (roomKey === 'vineMonster') {
-            // Винный монстр: низкий гулкий утробный хохот из бочки
-            const laughs = [165, 145, 125, 105]
-            laughs.forEach((freq, i) => {
-                const delay = i * 0.17
-                playTone(freq, 'sawtooth', 0.14, delay, 0.22, freq * 0.68)
-                playNoise(0.12, delay, 0.08, 450)
-            })
-        }
+            playSfx('sfx_skeleton_appear.wav', 1.0)
+        }   else if (roomKey === 'tower') {
+                playSfx('sfx_bat_appear.wav', 0.7)
+            }   else if (roomKey === 'vineMonster') {
+                    // Винный монстр: низкий гулкий утробный хохот из бочки
+                    const laughs = [165, 145, 125, 105]
+                    laughs.forEach((freq, i) => {
+                    const delay = i * 0.17
+                    playTone(freq, 'sawtooth', 0.14, delay, 0.22, freq * 0.68)
+                    playNoise(0.12, delay, 0.08, 450)
+                })
+                 }
     },
 
     // Предсмертный крик и вопль монстров при поражении
