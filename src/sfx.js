@@ -135,7 +135,7 @@ export const SFX = {
 
     // Применение магии
     magic() {
-        playSfx('sfx_magic_cast.wav', 0.65)
+        playSfx('sfx_magic_cast.wav', 0.1)
     },
 
     // Зловещий смех монстров при встрече («Ха-ха-ха-ха!»)
@@ -143,11 +143,11 @@ export const SFX = {
         if (roomKey === 'crypt') {
             playSfx('sfx_skeleton_appear.wav', 1.0)
         }   else if (roomKey === 'tower') {
-                playSfx('sfx_bat_appear.wav', 0.7)
-            }   else if (roomKey === 'vineMonster') {
-                    playSfx('sfx_vine_monster_appear.wav', 0.8)
-                }  else if (roomKey === 'darkJester') {
-            playSfx('sfx_jester_laugh.wav', 0.85)
+        playSfx('sfx_bat_appear.wav', 0.2)
+        }   else if (roomKey === 'vineMonster') {
+        playSfx('sfx_vine_monster_appear.wav', 0.2)
+        }  else if (roomKey === 'darkJester') {
+        playSfx('sfx_jester_laugh.wav', 0.85)
         } 
     },
 
@@ -156,9 +156,9 @@ export const SFX = {
         if (winRoomKey === 'cryptWin') {
             playSfx('sfx_skeleton_death.wav', 0.7)
         } else if (winRoomKey === 'towerWin') {
-            playSfx('sfx_bat_death.wav', 0.7)
+            playSfx('sfx_bat_death.wav', 0.2)
         }   else if (winRoomKey === 'vineWin') {
-                playSfx('sfx_vine_monster_death.wav', 0.8)
+                playSfx('sfx_vine_monster_death.wav', 0.2)
             }
     },
 
