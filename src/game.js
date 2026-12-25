@@ -69,8 +69,10 @@ export class Game {
         renderStoryText(this.storyText, room.text) //печать текста
         changeRoomImage(this.locationImg, room.img)
 
-        SFX.enemyAppear(roomKey)
-        SFX.enemyDeath(roomKey)
+        // Если в комнате живой босс — он смеется через 350 мс после входа
+        if (room.bossId) {
+            setTimeout(() => SFX.enemyAppear(roomKey), 350)
+        }
 
         this.actionButtons.innerHTML = ""
 
@@ -186,17 +188,43 @@ export class Game {
                 }
 
                 //вызов эффектов
-                playActionEffect(this.gameContainer, clickedButton.hpEffect, clickedButton.mpEffect)
+                // Собираем строгую очередь звуков, чтобы они не смешивались
+                const soundQueue = []
 
-                if (clickedButton.requiredKey) SFX.unlock()
-                if (clickedButton.hpEffect && clickedButton.hpEffect < 0) SFX.damage()
-                if (clickedButton.mpEffect && clickedButton.mpEffect < 0) SFX.magic()
-
-                if (rewarded) {
-                    if (clickedButton.keyReward) SFX.key()
-                    else if (clickedButton.goldReward) SFX.coin()
-                     else if (clickedButton.potionReward || clickedButton.equipReward) SFX.item()
+                // 1. Сначала звук самого действия (открытие замка, удар или молния)
+                if (clickedButton.requiredKey) {
+                    soundQueue.push({ fn: () => SFX.unlock(), wait: 400 })
                 }
+                if (clickedButton.hpEffect && clickedButton.hpEffect < 0) {
+                    soundQueue.push({ fn: () => SFX.damage(), wait: 450 })
+                }
+                if (clickedButton.mpEffect && clickedButton.mpEffect < 0) {
+                    soundQueue.push({ fn: () => SFX.magic(), wait: 650 })
+                }
+
+                // 2. Затем реакция цели: если переход в комнату победы — крик смерти босса
+                if (clickedButton.action === "move" && ["cryptWin", "towerWin", "vineWin"].includes(clickedButton.target)) {
+                    soundQueue.push({ fn: () => SFX.enemyDeath(clickedButton.target), wait: 650 })
+                }
+
+                // 3. Затем полученные награды строго по очереди (с паузой 550 мс между вещами)
+                if (rewarded) {
+                    if (clickedButton.keyReward) {
+                        soundQueue.push({ fn: () => SFX.key(), wait: 550 })
+                    }
+                    if (clickedButton.equipReward) {
+                        soundQueue.push({ fn: () => SFX.amulet(), wait: 750 })
+                    }
+                    if (clickedButton.potionReward) {
+                        soundQueue.push({ fn: () => SFX.item(), wait: 450 })
+                    }
+                    if (clickedButton.goldReward) {
+                        soundQueue.push({ fn: () => SFX.coin(), wait: 500 })
+                    }
+                }
+
+                SFX.sequence(soundQueue)
+
 
                 if (clickedButton.action !== "loot" || rewarded) {
                     showFloatingNumbers(this.locationImg.parentElement, {

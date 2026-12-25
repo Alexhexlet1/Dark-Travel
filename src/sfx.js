@@ -1,6 +1,15 @@
 // Звуковой синтезатор на Web Audio API (заглушка до прихода композитора)
 let audioCtx = null
 
+const playFile = (path, vol = 0.6) => {
+    try {
+        const audio = new Audio(path)
+        audio.volume = vol
+        audio.play()
+    } catch (e) {}
+}
+
+
 const getContext = () => {
     if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext
@@ -45,23 +54,47 @@ export const SFX = {
         playTone(190, 'triangle', 0.06, 0, 0.1, 70)
     },
 
-    // Звон золотых монет
+    // Вариант 2: Россыпь монет по камню (Diablo / Darkest Dungeon)
     coin() {
-        playTone(987, 'sine', 0.12, 0, 0.14)
-        playTone(1318, 'sine', 0.25, 0.07, 0.14)
+        const drops = [
+            { freq: 1850, delay: 0.00, dur: 0.18 },
+            { freq: 2400, delay: 0.04, dur: 0.15 },
+            { freq: 1620, delay: 0.09, dur: 0.22 },
+            { freq: 2950, delay: 0.13, dur: 0.14 },
+            { freq: 2100, delay: 0.19, dur: 0.28 },
+            { freq: 3200, delay: 0.24, dur: 0.32 }
+        ]
+        drops.forEach(d => {
+            playTone(d.freq, 'sine', d.dur, d.delay, 0.12)
+            playTone(d.freq * 1.41, 'triangle', d.dur * 0.6, d.delay, 0.05)
+        })
     },
 
-    // Подбор ключа (металлический перезвон)
+    // Таинственный звук ключа (переливающийся минорный аккорд с хрустальным эхом)
     key() {
-        playTone(660, 'triangle', 0.1, 0, 0.15)
-        playTone(880, 'triangle', 0.12, 0.08, 0.15)
-        playTone(1320, 'sine', 0.25, 0.16, 0.15)
+        const notes = [587.33, 698.46, 880.00, 1174.66, 1396.91] // Ре-минорный перелив вверх
+        notes.forEach((freq, i) => {
+            const delay = i * 0.065
+            playTone(freq, 'sine', 0.45, delay, 0.12)
+            playTone(freq * 2, 'triangle', 0.25, delay + 0.02, 0.04) // высокий мистический отзвук
+        })
     },
 
-    // Подбор склянки / экипировки
-    item() {
-        playTone(440, 'sine', 0.12, 0, 0.14, 660)
+    // Зловещий звук амулета (глубокий гул бездны + тревожный тритон)
+    amulet() {
+        // Низкий давящий бас
+        playTone(65.41, 'sawtooth', 0.9, 0, 0.18, 48)
+        playTone(98.00, 'triangle', 0.85, 0.05, 0.15, 73.42)
+        // Зловещий диссонанс (тритон)
+        playTone(277.18, 'sine', 0.75, 0.12, 0.10, 261.63)
+        playTone(392.00, 'sawtooth', 0.65, 0.15, 0.06, 369.99)
     },
+
+    // Обычный предмет / склянка
+    item() {
+        playTone(440, 'sine', 0.14, 0, 0.14, 660)
+    },
+
 
     // Бульканье зелья при лечении / восстановлении маны
     potion() {
@@ -82,51 +115,123 @@ export const SFX = {
         playTone(95, 'sawtooth', 0.16, 0.13, 0.16, 70)
     },
 
-    // Получение урона героем
+    // Тяжелый удар при получении урона (лязг/хруст + глубокий низкий толчок)
     damage() {
-        playTone(130, 'sawtooth', 0.25, 0, 0.22, 42)
+        // 1. Глубокий тяжелый басовый удар (отдача в тело)
+        playTone(110, 'sine', 0.35, 0, 0.32, 32)
+        // 2. Грубый рычащий обертон удара
+        playTone(85, 'sawtooth', 0.25, 0, 0.20, 38)
+        // 3. Короткий резкий металлический/костяной щелчок в момент контакта
+        playTone(420, 'square', 0.06, 0, 0.14, 95)
+        // 4. Глухое эхо от удара с микрозадержкой
+        playTone(65, 'triangle', 0.30, 0.05, 0.18, 28)
     },
 
-    // Применение магии
+    // Удар молнии (резкий электрический разряд + треск искр + раскат грома)
     magic() {
-        playTone(320, 'sine', 0.35, 0, 0.16, 880)
-        playTone(480, 'triangle', 0.35, 0.05, 0.12, 1120)
+        // 1. Мгновенный высокочастотный пробой электрической дуги
+        playTone(2200, 'sawtooth', 0.14, 0, 0.18, 180)
+        playTone(1450, 'square', 0.18, 0.02, 0.12, 110)
+
+        // 2. Яркий треск электрических искр
+        playNoise(0.28, 0, 0.26, 2800)
+
+        // 3. Глухой раскат грома вдогонку за вспышкой
+        playNoise(0.65, 0.08, 0.30, 320)
+        playTone(85, 'sine', 0.55, 0.08, 0.25, 32)
     },
 
-    // Уникальные звуки появления врагов
+    // Зловещий смех монстров при встрече («Ха-ха-ха-ха!»)
     enemyAppear(roomKey) {
         if (roomKey === 'crypt') {
-            // Страж Склепа: сухой костяной перестук
-            playTone(280, 'square', 0.05, 0, 0.12, 140)
-            playTone(340, 'square', 0.05, 0.08, 0.12, 160)
-            playTone(220, 'square', 0.08, 0.16, 0.12, 90)
+            // Страж Склепа: сухой костяной хохот (4 нисходящих «слога»)
+            const laughs = [320, 280, 240, 190]
+            laughs.forEach((freq, i) => {
+                const delay = i * 0.14
+                playTone(freq, 'sawtooth', 0.11, delay, 0.14, freq * 0.72)
+                playTone(freq * 1.5, 'square', 0.08, delay, 0.06, freq * 1.1)
+            })
         } else if (roomKey === 'tower') {
-            // Нетопырь: высокий ультразвуковой визг
-            playTone(1650, 'sawtooth', 0.18, 0, 0.1, 950)
-            playTone(1850, 'sawtooth', 0.22, 0.14, 0.1, 800)
+            // Нетопырь: высокий визгливый смех в темноте
+            const laughs = [980, 880, 780, 660, 540]
+            laughs.forEach((freq, i) => {
+                const delay = i * 0.11
+                playTone(freq, 'sawtooth', 0.09, delay, 0.11, freq * 0.65)
+                playTone(freq * 1.8, 'sine', 0.08, delay, 0.06, freq * 1.2)
+            })
         } else if (roomKey === 'vineMonster') {
-            // Винный монстр: низкий булькающий рык
-            playTone(95, 'sawtooth', 0.3, 0, 0.2, 55)
-            playTone(180, 'sine', 0.15, 0.1, 0.14, 340)
+            // Винный монстр: низкий гулкий утробный хохот из бочки
+            const laughs = [165, 145, 125, 105]
+            laughs.forEach((freq, i) => {
+                const delay = i * 0.17
+                playTone(freq, 'sawtooth', 0.14, delay, 0.22, freq * 0.68)
+                playNoise(0.12, delay, 0.08, 450)
+            })
         }
     },
 
-    // Звук гибели врагов при переходе в комнату победы
+    // Предсмертный крик и вопль монстров при поражении
     enemyDeath(winRoomKey) {
         if (winRoomKey === 'cryptWin') {
-            // Рассыпающиеся кости скелета
-            playTone(320, 'square', 0.06, 0, 0.14, 120)
-            playTone(250, 'square', 0.06, 0.07, 0.14, 90)
-            playTone(180, 'square', 0.08, 0.14, 0.14, 60)
-            playTone(120, 'square', 0.12, 0.21, 0.14, 40)
+            // Страж Склепа: хриплый вопль и рассыпающиеся кости
+            playTone(460, 'sawtooth', 0.55, 0, 0.18, 75)
+            playTone(310, 'square', 0.45, 0.04, 0.12, 55)
+            playNoise(0.4, 0.1, 0.15, 900)
         } else if (winRoomKey === 'towerWin') {
-            // Падающий визг нетопыря
-            playTone(1400, 'sawtooth', 0.45, 0, 0.13, 220)
+            // Нетопырь: пронзительный предсмертный визг, обрывающийся вниз
+            playTone(1750, 'sawtooth', 0.65, 0, 0.16, 180)
+            playTone(1320, 'sine', 0.6, 0.02, 0.14, 140)
+            playNoise(0.45, 0.05, 0.12, 1800)
         } else if (winRoomKey === 'vineWin') {
-            // Разрушение бочки и шипение
-            playTone(130, 'sawtooth', 0.35, 0, 0.2, 35)
-            playTone(500, 'sine', 0.25, 0.15, 0.1, 150)
+            // Винный монстр: тяжелый рев агонии и треск лопнувшей бочки
+            playTone(220, 'sawtooth', 0.7, 0, 0.24, 38)
+            playTone(150, 'square', 0.65, 0.05, 0.18, 32)
+            playNoise(0.55, 0.05, 0.22, 600)
         }
+    },
+
+    // Воспроизводит массив звуков строго по очереди с паузой (stepMs в миллисекундах)
+    sequence(steps) {
+        let currentDelay = 0
+        steps.forEach((step) => {
+            if (!step || !step.fn) return
+            setTimeout(() => step.fn(), currentDelay)
+            currentDelay += (step.wait || 450)
+        })
     }
+
 }
-    
+
+// Генератор шума для эффектов грома, искр и ветра
+const playNoise = (duration, delay = 0, vol = 0.2, filterFreq = 1000) => {
+    try {
+        const ctx = getContext()
+        const startTime = ctx.currentTime + delay
+        const bufferSize = ctx.sampleRate * duration
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
+        const data = buffer.getChannelData(0)
+
+        for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1
+        }
+
+        const noise = ctx.createBufferSource()
+        noise.buffer = buffer
+
+        const filter = ctx.createBiquadFilter()
+        filter.type = 'bandpass'
+        filter.frequency.setValueAtTime(filterFreq, startTime)
+        filter.frequency.exponentialRampToValueAtTime(120, startTime + duration)
+
+        const gain = ctx.createGain()
+        gain.gain.setValueAtTime(vol, startTime)
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration)
+
+        noise.connect(filter)
+        filter.connect(gain)
+        gain.connect(ctx.destination)
+
+        noise.start(startTime)
+        noise.stop(startTime + duration)
+    } catch (e) {}
+}

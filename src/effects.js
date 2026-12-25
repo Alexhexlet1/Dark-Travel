@@ -73,3 +73,24 @@ export const changeRoomImage = (imgElement, newSrc) => {
     imgElement.src = newSrc
     imgElement.classList.add("room-fade-in")
 }
+
+// Установка иконки черепа на вкладку браузера
+const setSkullFavicon = () => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 64
+    canvas.height = 64
+    const ctx = canvas.getContext('2d')
+    ctx.font = '52px serif'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText('💀', 32, 36)
+
+    let link = document.querySelector("link[rel~='icon']")
+    if (!link) {
+        link = document.createElement('link')
+        link.rel = 'icon'
+        document.head.appendChild(link)
+    }
+    link.href = canvas.toDataURL('image/png')
+}
+setSkullFavicon()
