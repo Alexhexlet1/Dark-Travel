@@ -145,14 +145,10 @@ export const SFX = {
         }   else if (roomKey === 'tower') {
                 playSfx('sfx_bat_appear.wav', 0.7)
             }   else if (roomKey === 'vineMonster') {
-                    // Винный монстр: низкий гулкий утробный хохот из бочки
-                    const laughs = [165, 145, 125, 105]
-                    laughs.forEach((freq, i) => {
-                    const delay = i * 0.17
-                    playTone(freq, 'sawtooth', 0.14, delay, 0.22, freq * 0.68)
-                    playNoise(0.12, delay, 0.08, 450)
-                })
-                 }
+                    playSfx('sfx_vine_monster_appear.wav', 0.8)
+                }  else if (roomKey === 'darkJester') {
+            playSfx('sfx_jester_laugh.wav', 0.85)
+        } 
     },
 
     // Предсмертный крик и вопль монстров при поражении
@@ -161,12 +157,9 @@ export const SFX = {
             playSfx('sfx_skeleton_death.wav', 0.7)
         } else if (winRoomKey === 'towerWin') {
             playSfx('sfx_bat_death.wav', 0.7)
-        } else if (winRoomKey === 'vineWin') {
-            // Винный монстр: тяжелый рев агонии и треск лопнувшей бочки
-            playTone(220, 'sawtooth', 0.7, 0, 0.24, 38)
-            playTone(150, 'square', 0.65, 0.05, 0.18, 32)
-            playNoise(0.55, 0.05, 0.22, 600)
-        }
+        }   else if (winRoomKey === 'vineWin') {
+                playSfx('sfx_vine_monster_death.wav', 0.8)
+            }
     },
 
     // Воспроизводит массив звуков строго по очереди с паузой (stepMs в миллисекундах)

@@ -69,10 +69,8 @@ export class Game {
         renderStoryText(this.storyText, room.text) //печать текста
         changeRoomImage(this.locationImg, room.img)
 
-        // Если в комнате живой босс — он смеется через 350 мс после входа
-        if (room.bossId) {
-            setTimeout(() => SFX.enemyAppear(roomKey), 350)
-        }
+        // Если в комнате живой босс или Тёмный Шут — запускаем звук появления
+        setTimeout(() => SFX.enemyAppear(roomKey), 350)
 
         this.actionButtons.innerHTML = ""
 
