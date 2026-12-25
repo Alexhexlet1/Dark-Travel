@@ -105,6 +105,7 @@ export class Game {
 
             // Проверка на закрытую дверь (требуется ключ в инвентаре)
             if (clickedButton.requiredKey && !this.inventory.keys[clickedButton.requiredKey]) {
+                SFX.locked()
                 pushToLog(clickedButton.lockedLog || "Дверь заперта. Нужен подходящий ключ.", "damage")
                 return
             }
