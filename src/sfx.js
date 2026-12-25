@@ -60,20 +60,9 @@ export const SFX = {
         playTone(190, 'triangle', 0.09, 0, 0.4, 70)
     },
 
-    // Вариант 2: Россыпь монет по камню (Diablo / Darkest Dungeon)
+    // Получение золота / сокровища
     coin() {
-        const drops = [
-            { freq: 1850, delay: 0.00, dur: 0.18 },
-            { freq: 2400, delay: 0.04, dur: 0.15 },
-            { freq: 1620, delay: 0.09, dur: 0.22 },
-            { freq: 2950, delay: 0.13, dur: 0.14 },
-            { freq: 2100, delay: 0.19, dur: 0.28 },
-            { freq: 3200, delay: 0.24, dur: 0.32 }
-        ]
-        drops.forEach(d => {
-            playTone(d.freq, 'sine', d.dur, d.delay, 0.12)
-            playTone(d.freq * 1.41, 'triangle', d.dur * 0.6, d.delay, 0.05)
-        })
+        playSfx('sfx_gold_reward.mp3', 0.8)
     },
 
     // Подбор ключа
@@ -110,16 +99,9 @@ export const SFX = {
         playSfx('sfx_door_locked.wav', 1.0)
     },
 
-    // Тяжелый удар при получении урона (лязг/хруст + глубокий низкий толчок)
+    // Получение урона героем
     damage() {
-        // 1. Глубокий тяжелый басовый удар (отдача в тело)
-        playTone(110, 'sine', 0.35, 0, 0.32, 32)
-        // 2. Грубый рычащий обертон удара
-        playTone(85, 'sawtooth', 0.25, 0, 0.20, 38)
-        // 3. Короткий резкий металлический/костяной щелчок в момент контакта
-        playTone(420, 'square', 0.06, 0, 0.14, 95)
-        // 4. Глухое эхо от удара с микрозадержкой
-        playTone(65, 'triangle', 0.30, 0.05, 0.18, 28)
+        playSfx('sfx_player_damage.wav', 0.8)
     },
 
     // Применение магии
